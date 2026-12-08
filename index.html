@@ -784,7 +784,7 @@ async function fetchOverpass(lat,lon,radius){
     `[out:json][60];(` +
     `nwr["amenity"~"^(restaurant|fast_food|cafe|food_court|bar|pub|ice_cream|biergarten)$"]["name"]${around};` +
     `nwr["shop"~"^(bakery|pastry|confectionery)$"]["name"]${around};` +
-    `);out center tags ${MAX_ELEMENTS};`;
+    `);out center ${MAX_ELEMENTS};`;
 
   let lastErr = null;
   for(const ep of OVERPASS){
@@ -798,10 +798,15 @@ async function fetchOverpass(lat,lon,radius){
         signal:ctrl.signal
       });
       clearTimeout(timer);
-      if(!res.ok) throw new Error("伺服器回應 "+res.status);
+      if(!res.ok){
+        const t = await res.text().catch(()=> "");
+        throw new Error("伺服器回應 "+res.status+" "+t.replace(/<[^>]*>/g," ").slice(0,150));
+      }
       const data = await res.json();
       return data.elements||[];
-    }catch(e){ lastErr = e; }
+    }catch(e){
+      lastErr = new Error(ep.split("/")[2]+"："+e.message);
+    }
   }
   throw lastErr || new Error("連線失敗");
 }
@@ -827,12 +832,14 @@ async function searchNearby(){
     let elements = [];
     let failed = false;
     let shrunk = false;
+    let failMsg = "";
 
     for(let attempt=0; attempt<4; attempt++){
       try{
         elements = await fetchOverpass(center.lat,center.lon,effRadius);
       }catch(e){
         failed = true;
+        failMsg = e.message;
         break;
       }
       if(elements.length<MAX_ELEMENTS || effRadius<=500) break;
@@ -853,7 +860,7 @@ async function searchNearby(){
     const shrinkNote = shrunk ? `；因餐廳太多，範圍已自動縮到 ${rText(effRadius)}` : "";
 
     $("geoStatus").textContent = failed
-      ? `⚠️ 即時搜尋失敗（網絡或伺服器問題）。請稍後再撳搜尋。${curated.length ? "暫時只顯示內置精選 "+curated.length+" 間。" : ""}`
+      ? `⚠️ 即時搜尋失敗：${failMsg}。${curated.length ? "暫時只顯示內置精選 "+curated.length+" 間。" : ""}`
       : `📍 ${center.name}（${center.lat.toFixed(4)}, ${center.lon.toFixed(4)}）半徑 ${rText(effRadius)}：OSM ${liveItems.length} 間${curated.length?" ＋ 精選 "+curated.length+" 間":""}${shrinkNote}${capNote}。${timeInfo}`;
 
     saveSettings();
