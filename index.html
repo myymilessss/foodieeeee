@@ -3,578 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>今日食咩好？世界版</title>
-
+<title>今日食咩好？</title>
 <style>
-  :root{
-    --bg:#f4f1ea;--card:#fffaf2;--text:#333;--muted:#777;--border:#e5ded2;
-    --primary:#f28c1b;--secondary:#777;
-    --shadow:0 4px 14px rgba(0,0,0,.08);
-  }
-  html[data-theme="dark"]{
-    --bg:#15171b;--card:#1f2329;--text:#e8e6e1;--muted:#a5a29b;--border:#343a42;
-    --primary:#ff9d33;--secondary:#6b7280;--shadow:0 4px 18px rgba(0,0,0,.35);
-  }
-  *{box-sizing:border-box}
-  body{
-    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--bg);color:var(--text);
-    max-width:720px;margin:18px auto;padding:0 14px 40px;text-align:center;
-    transition:background .2s,color .2s;
-  }
-  h1{margin:8px 0 14px;font-size:1.7em}
-  h3{margin:4px 0 10px}
-  .topbar{display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-  .panel{
-    background:var(--card);border:1px solid var(--border);border-radius:16px;
-    padding:14px;margin:12px 0;box-shadow:var(--shadow);text-align:left;
-  }
-  .center{text-align:center}
-  .row{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-  label{font-size:.95em;display:flex;align-items:center;gap:6px}
-  select,input{
-    padding:9px 10px;border:1px solid var(--border);border-radius:9px;
-    background:var(--bg);color:var(--text);max-width:100%;font-size:.95em;
-  }
-  input[type="checkbox"]{transform:scale(1.15);accent-color:var(--primary)}
-  button,.button{
-    padding:10px 16px;font-size:1em;border:0;border-radius:10px;
-    background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;
-    display:inline-block;transition:opacity .15s,transform .1s;
-  }
-  button:hover,.button:hover{opacity:.88}
-  button:active{transform:scale(.98)}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  button.secondary,.button.secondary{background:var(--secondary)}
-  button.small{padding:5px 9px;font-size:.78em;margin-left:5px}
-  button.big{font-size:1.15em;padding:13px 24px}
-  .chip{
-    padding:6px 12px;font-size:.85em;border-radius:999px;
-    background:var(--bg);color:var(--text);border:1px solid var(--border);
-  }
-  .chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
-  #guideIntro,#geoStatus{line-height:1.7;text-align:center}
-  #geoStatus{font-size:.9em}
-  #result{
-    font-size:2.1em;font-weight:800;margin:16px 0 6px;min-height:1.4em;
-    text-align:center;word-break:break-word;
-  }
-  #info{color:var(--muted);min-height:1.5em;text-align:center;line-height:1.7}
-  .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-  .links a{font-size:.9em}
-  ul{list-style:none;padding:0;margin:6px 0}
-  li{
-    margin:7px 0;padding:10px;border-bottom:1px solid var(--border);
-    line-height:1.55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
-  }
-  .food-name{font-weight:700}
-  .muted{color:var(--muted);font-size:.88em}
-  .rating{color:#c98600;font-size:.9em}
-  .favorite{color:#e6a400}
-  .stats{color:var(--muted);font-size:.92em;margin:8px 0;text-align:center}
-  .empty{color:var(--muted);text-align:center;padding:12px}
-  .hidden{display:none}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-  .toolbar input,.toolbar select{flex:1;min-width:130px}
-  .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
-  .setting{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px}
-  .setting label{display:block;margin-bottom:5px;font-size:.86em;color:var(--muted)}
-  .note{font-size:.82em;color:var(--muted);text-align:center;margin-top:6px;line-height:1.6}
-  .geo{
-    background:var(--bg);border:1px dashed var(--border);border-radius:12px;
-    padding:10px;margin-bottom:10px;
-  }
-  @media(max-width:520px){
-    body{margin:8px auto}
-    #result{font-size:1.7em}
-  }
+:root{--bg:#f4f1ea;--card:#fffaf2;--text:#333;--muted:#777;--border:#e5ded2;--primary:#f28c1b;--sec:#777}
+html[data-theme="dark"]{--bg:#15171b;--card:#1f2329;--text:#e8e6e1;--muted:#a5a29b;--border:#343a42;--primary:#ff9d33;--sec:#6b7280}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);max-width:720px;margin:0 auto;padding:14px 12px 50px;text-align:center}
+h1{margin:6px 0 12px;font-size:1.6em}
+h3{margin:4px 0 10px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;text-align:left}
+.row{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+label{font-size:.93em;display:flex;align-items:center;gap:6px}
+select,input{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);max-width:100%;font-size:.95em}
+input[type=checkbox]{transform:scale(1.15);accent-color:var(--primary)}
+button{padding:10px 15px;font-size:1em;border:0;border-radius:10px;background:var(--primary);color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+button.sec{background:var(--sec)}
+button.sm{padding:4px 9px;font-size:.78em;margin-left:5px}
+button.big{font-size:1.15em;padding:13px 22px}
+a.btn{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--primary);color:#fff;text-decoration:none;font-size:.92em}
+a.btn.sec{background:var(--sec)}
+.chip{padding:6px 11px;font-size:.84em;border-radius:999px;background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+#err{background:#fde8e8;color:#9b1c1c;border:1px solid #f5b5b5;border-radius:10px;padding:10px;margin:8px 0;text-align:left;font-size:.9em;word-break:break-all}
+#result{font-size:2em;font-weight:800;margin:14px 0 6px;min-height:1.4em;word-break:break-word}
+#info{color:var(--muted);min-height:1.4em;line-height:1.7}
+#status,#guide{font-size:.9em;line-height:1.7;color:var(--muted)}
+#diag{font-size:.86em;line-height:1.7;text-align:left;color:var(--text)}
+ul{list-style:none;padding:0;margin:6px 0}
+li{padding:9px 6px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.5;text-align:left}
+.name{font-weight:700}
+.muted{color:var(--muted);font-size:.86em}
+.gold{color:#c98600}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.cell{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px}
+.cell label{display:block;font-size:.82em;color:var(--muted);margin-bottom:4px}
+.box{background:var(--bg);border:1px dashed var(--border);border-radius:11px;padding:9px;margin-bottom:9px}
+.note{font-size:.8em;color:var(--muted);line-height:1.6;margin-top:6px}
 </style>
 </head>
-
 <body>
-  <div class="topbar">
-    <button id="themeBtn" class="secondary small">🌙 深色模式</button>
+<h1>🍽️ 今日食咩好？</h1>
+<div id="err" class="hidden"></div>
+
+<section class="panel">
+  <div class="box">
+    <div class="row">
+      <label>快速選擇 <select id="quick"></select></label>
+      <label>範圍
+        <select id="radius">
+          <option value="500">500 米</option><option value="1000">1 公里</option><option value="2000">2 公里</option>
+          <option value="3000">3 公里</option><option value="5000" selected>5 公里</option><option value="10000">10 公里</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>中心點 <input id="place" value="黃大仙" style="width:210px" placeholder="任何城市、地址或座標"></label>
+    </div>
+    <div class="row">
+      <button id="searchBtn">🔍 搜尋範圍內餐廳</button>
+      <button id="gpsBtn" class="sec">📍 用我位置</button>
+      <button id="diagBtn" class="sec">🛠 連線測試</button>
+    </div>
+    <div id="status">未搜尋</div>
+    <div id="diag" class="hidden"></div>
   </div>
 
-  <h1>🌍 今日食咩好？</h1>
+  <div class="box"><div id="guide"></div><div id="chips" class="row"></div></div>
 
-  <section class="panel center">
-    <div class="geo">
-      <div class="row">
-        <label>快速選擇
-          <select id="quick"></select>
-        </label>
-      </div>
-      <div class="row">
-        <label>中心點
-          <input id="place" value="黃大仙" style="width:200px" placeholder="任何城市、地址或座標">
-        </label>
-        <label>範圍
-          <select id="radius">
-            <option value="500">500 米</option>
-            <option value="1000">1 公里</option>
-            <option value="2000">2 公里</option>
-            <option value="3000">3 公里</option>
-            <option value="5000" selected>5 公里</option>
-            <option value="10000">10 公里</option>
-          </select>
-        </label>
-      </div>
-      <div class="row">
-        <button id="searchBtn">🔍 搜尋範圍內所有餐飲場所</button>
-        <button id="gpsBtn" class="secondary">📍 用我位置</button>
-      </div>
-      <div id="geoStatus" class="muted">未搜尋</div>
-    </div>
+  <div class="row">
+    <label>餐別 <select id="meal"><option value="all">全部</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>宵夜</option></select></label>
+    <label>營業 <select id="openMode"><option value="all">休息中都抽</option><option value="openOrUnknown">營業中或未知</option><option value="open">只要營業中</option></select></label>
+  </div>
+  <div class="row">
+    <label>心情 <select id="mood"><option value="all">隨便</option><option>健康</option><option>平嘢</option><option>快</option><option>豐富</option></select></label>
+    <label>預算 $<input id="budget" type="number" min="1" value="200" style="width:80px"></label>
+    <label>評分≥ <select id="minRating"><option value="0">不限</option><option value="4">4.0</option><option value="4.3">4.3</option><option value="4.5">4.5</option></select></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="veg">只要素食</label>
+    <label><input type="checkbox" id="favOnly">只抽收藏</label>
+    <label><input type="checkbox" id="avoid" checked>避開最近食過</label>
+  </div>
+  <div class="grid">
+    <div class="cell"><label>隨機模式</label>
+      <select id="randomMode" style="width:100%"><option value="balanced">均衡</option><option value="pure">完全隨機</option><option value="nearby">偏向近啲</option><option value="rating">偏向高分</option><option value="fresh">偏向少食過</option></select></div>
+    <div class="cell"><label>名稱語言</label>
+      <select id="nameLang" style="width:100%"><option value="zh">中文優先</option><option value="en">英文優先</option><option value="local">當地文字</option></select></div>
+  </div>
 
-    <div class="geo">
-      <div id="guideIntro" class="muted"></div>
-      <div id="chips" class="row"></div>
-    </div>
+  <div class="row" style="margin-top:12px">
+    <button id="pickBtn" class="big">🎲 幫我諗！</button>
+    <button id="rerollBtn" class="sec">🔁 再抽</button>
+    <button id="shortBtn" class="sec">🎯 3 個選擇</button>
+  </div>
+  <div class="row"><button id="typeBtn" class="sec">🧭 唔想等搜尋：直接抽菜式類型</button></div>
 
-    <div class="row">
-      <label>餐別
-        <select id="meal">
-          <option value="all">全部</option>
-          <option>早餐</option>
-          <option>午餐</option>
-          <option>晚餐</option>
-          <option>宵夜</option>
-        </select>
-      </label>
-      <label>營業狀態
-        <select id="openMode">
-          <option value="all">不限（休息中都抽）</option>
-          <option value="openOrUnknown">營業中或時間未知</option>
-          <option value="open">只要確定營業中</option>
-        </select>
-      </label>
-    </div>
+  <div id="result" style="text-align:center">?</div>
+  <div id="info" style="text-align:center"></div>
+  <ul id="shortlist"></ul>
+  <div id="links" class="row hidden">
+    <a id="mapLink" class="btn" target="_blank" rel="noopener">📍 Google Maps</a>
+    <a id="orLink" class="btn sec hidden" target="_blank" rel="noopener">🍜 OpenRice</a>
+  </div>
+  <div class="note">資料來自 OpenStreetMap（及香港內置精選），只包括已被收錄嘅店舖；價錢同心情為估算。營業狀態按當地時間計算，出發前請再確認。</div>
+</section>
 
-    <div class="row">
-      <label>心情（估算）
-        <select id="mood">
-          <option value="all">隨便</option>
-          <option>健康</option>
-          <option>平嘢</option>
-          <option>快</option>
-          <option>豐富</option>
-        </select>
-      </label>
-      <label>預算上限（港幣，只適用有價錢資料嘅店）$
-        <input id="budget" type="number" min="1" value="150" style="width:85px">
-      </label>
-    </div>
+<section class="panel">
+  <h3>範圍內餐廳</h3>
+  <div class="row"><input id="search" placeholder="搜尋名稱…" style="flex:1">
+    <select id="sortBy"><option value="dist">按距離</option><option value="rating">按評分</option><option value="name">按名稱</option></select></div>
+  <ul id="dbList"></ul>
+  <div class="row"><button id="moreBtn" class="sec sm hidden">顯示更多</button></div>
+  <div id="stats" class="muted" style="text-align:center"></div>
+</section>
 
-    <div class="row">
-      <label>最低 Google 評分（只限內置香港精選）
-        <select id="minRating">
-          <option value="0">不限</option>
-          <option value="3.5">3.5 或以上</option>
-          <option value="4">4.0 或以上</option>
-          <option value="4.3">4.3 或以上</option>
-          <option value="4.5">4.5 或以上</option>
-        </select>
-      </label>
-      <label><input type="checkbox" id="includeUnrated" checked>包括未有評分嘅</label>
-      <label><input type="checkbox" id="vegetarian">只要素食</label>
-      <label><input type="checkbox" id="favoritesOnly">只抽收藏</label>
-    </div>
-
-    <div class="settings-grid">
-      <div class="setting">
-        <label>隨機模式</label>
-        <select id="randomMode" style="width:100%">
-          <option value="balanced">均衡隨機（推薦）</option>
-          <option value="pure">完全隨機</option>
-          <option value="nearby">偏向近啲</option>
-          <option value="rating">偏向高分（有評分嘅）</option>
-          <option value="favorite">偏向收藏</option>
-          <option value="fresh">偏向少食過</option>
-        </select>
-      </div>
-      <div class="setting">
-        <label>名稱語言</label>
-        <select id="nameLang" style="width:100%">
-          <option value="zh">中文優先</option>
-          <option value="en">英文優先</option>
-          <option value="local">當地文字</option>
-        </select>
-      </div>
-      <div class="setting">
-        <label>避開最近食過數量（0-20）</label>
-        <input id="avoidCount" type="number" min="0" max="20" value="5" style="width:100%">
-      </div>
-      <div class="setting">
-        <label>收藏加權</label>
-        <input id="favoriteWeight" type="number" min="1" max="10" value="2" style="width:100%">
-      </div>
-      <div class="setting">
-        <label>抽完後</label>
-        <select id="afterPick" style="width:100%">
-          <option value="record">記錄為「食過」</option>
-          <option value="none">不記錄</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="row">
-      <label><input type="checkbox" id="avoid" checked>避開最近食過嘅</label>
-      <label><input type="checkbox" id="noRepeat" checked>今次抽選唔重複</label>
-    </div>
-
-    <div class="row">
-      <button id="pickBtn" class="big">🎲 幫我諗！</button>
-      <button id="rerollBtn" class="secondary">🔁 再抽一次</button>
-      <button id="shortBtn" class="secondary">🎯 俾我 3 個選擇</button>
-    </div>
-
-    <div id="result">?</div>
-    <div id="info"></div>
-    <ul id="shortlist"></ul>
-
-    <div class="links hidden" id="links">
-      <a id="mapLink" class="button" target="_blank" rel="noopener">📍 Google Maps</a>
-      <a id="openriceLink" class="button secondary hidden" target="_blank" rel="noopener">🍜 OpenRice</a>
-    </div>
-    <div class="note">
-      資料來自 OpenStreetMap（及香港內置精選），只包括已被收錄嘅店舖，各地完整度不同；價錢同心情為估算。<br>
-      營業狀態按當地時間同資料內嘅營業時間計算，假期或臨時休息請出發前再確認。
-    </div>
-  </section>
-
-  <section class="panel">
-    <h3>🍽️ 範圍內餐飲場所</h3>
-    <div class="toolbar">
-      <input id="search" placeholder="搜尋名稱…">
-      <select id="nearSort">
-        <option value="dist">按距離排序</option>
-        <option value="rating">按評分排序（有評分嘅）</option>
-        <option value="name">按名稱排序</option>
-      </select>
-    </div>
-    <ul id="dbList"></ul>
-    <div class="row">
-      <button id="moreBtn" class="secondary small hidden">顯示更多</button>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h3>📊 統計</h3>
-    <div id="stats" class="stats"></div>
-  </section>
-
-  <section class="panel">
-    <h3>🕘 最近選擇</h3>
-    <ul id="recentList"></ul>
-    <div class="row">
-      <button id="clearRecentBtn" class="secondary small">清除最近紀錄</button>
-      <button id="exportBtn" class="secondary small">匯出</button>
-      <label class="button secondary small" style="margin-left:5px">
-        匯入
-        <input id="importFile" type="file" accept=".json" hidden>
-      </label>
-      <button id="resetBtn" class="secondary small">重設收藏同紀錄</button>
-    </div>
-  </section>
+<section class="panel">
+  <h3>最近選擇</h3>
+  <ul id="recentList"></ul>
+  <div class="row"><button id="clearBtn" class="sec sm">清除紀錄</button><button id="themeBtn" class="sec sm">🌙 深色模式</button></div>
+</section>
 
 <script>
 const $ = id => document.getElementById(id);
+function showErr(msg){ const b=$("err"); b.textContent="⚠️ 程式錯誤："+msg; b.classList.remove("hidden"); }
+window.addEventListener("error",e=>showErr(e.message));
+window.addEventListener("unhandledrejection",e=>showErr(String((e.reason&&e.reason.message)||e.reason)));
+
+/* ---------- 安全儲存（沙盒或私隱模式禁用 localStorage 時改用記憶體） ---------- */
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]??null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+};
+function readJSON(k,fb){ try{ const v=JSON.parse(store.get(k)||"null"); return v??fb; }catch(e){ return fb; } }
+function writeJSON(k,v){ try{ store.set(k,JSON.stringify(v)); }catch(e){} }
+
+const K = {recent:"fd_recent",settings:"fd_settings",stat:"fd_stat",geo:"fd_geo"};
 const DAYS = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
 const WD = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-const STORE = {recent:"recent4",settings:"settings4",rstat:"rstat4",geo:"geo5"};
-const MAX_ELEMENTS = 5000;
-const PAGE = 60;
+const MAXEL = 3000, PAGE = 60;
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter"
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
 ];
 
-/* ================= 快速選擇地點（座標為市中心大約位置） ================= */
 const PRESET_GROUPS = {
-  "香港":{"黃大仙":[22.3420,114.1950],"新蒲崗":[22.3365,114.1950],"九龍城":[22.3282,114.1915],
-    "旺角":[22.3193,114.1694],"深水埗":[22.3303,114.1622],"觀塘":[22.3120,114.2260],
-    "尖沙咀":[22.2988,114.1722],"中環":[22.2819,114.1581],"沙田":[22.3830,114.1880],
-    "荃灣":[22.3710,114.1180],"元朗":[22.4450,114.0220],"屯門":[22.3910,113.9770]},
+  "香港":{"黃大仙":[22.3420,114.1950],"新蒲崗":[22.3365,114.1950],"九龍城":[22.3282,114.1915],"旺角":[22.3193,114.1694],"深水埗":[22.3303,114.1622],"觀塘":[22.3120,114.2260],"尖沙咀":[22.2988,114.1722],"中環":[22.2819,114.1581],"沙田":[22.3830,114.1880],"荃灣":[22.3710,114.1180],"元朗":[22.4450,114.0220],"屯門":[22.3910,113.9770]},
   "日本":{"東京":[35.6812,139.7671],"大阪":[34.6937,135.5023],"京都":[35.0116,135.7681]},
-  "亞洲":{"首爾":[37.5665,126.9780],"台北":[25.0330,121.5654],"曼谷":[13.7563,100.5018],
-    "新加坡":[1.3521,103.8198],"吉隆坡":[3.1390,101.6869],"河內":[21.0285,105.8542],"馬尼拉":[14.5995,120.9842]},
-  "中東":{"杜拜":[25.2048,55.2708],"伊斯坦堡":[41.0082,28.9784]},
-  "歐洲":{"倫敦":[51.5074,-0.1278],"巴黎":[48.8566,2.3522],"羅馬":[41.9028,12.4964],
-    "巴塞隆拿":[41.3874,2.1686],"柏林":[52.5200,13.4050],"阿姆斯特丹":[52.3676,4.9041]},
-  "北美洲":{"紐約":[40.7580,-73.9855],"洛杉磯":[34.0522,-118.2437],"三藩市":[37.7749,-122.4194],"多倫多":[43.6532,-79.3832]},
+  "亞洲":{"首爾":[37.5665,126.9780],"台北":[25.0330,121.5654],"曼谷":[13.7563,100.5018],"新加坡":[1.3521,103.8198],"吉隆坡":[3.1390,101.6869],"河內":[21.0285,105.8542],"馬尼拉":[14.5995,120.9842],"杜拜":[25.2048,55.2708],"伊斯坦堡":[41.0082,28.9784]},
+  "歐洲":{"倫敦":[51.5074,-0.1278],"巴黎":[48.8566,2.3522],"羅馬":[41.9028,12.4964],"巴塞隆拿":[41.3874,2.1686],"柏林":[52.5200,13.4050],"阿姆斯特丹":[52.3676,4.9041]},
+  "美洲":{"紐約":[40.7580,-73.9855],"洛杉磯":[34.0522,-118.2437],"三藩市":[37.7749,-122.4194],"多倫多":[43.6532,-79.3832]},
   "大洋洲":{"悉尼":[-33.8688,151.2093],"墨爾本":[-37.8136,144.9631]}
 };
 const PRESETS = {};
 Object.values(PRESET_GROUPS).forEach(g=>Object.assign(PRESETS,g));
 
-/* ================= 菜式分類（OSM cuisine 標籤 → 中文） ================= */
 const CUISINE_GROUPS = {
   "中菜／港式":"chinese cantonese hong_kong cha_chaan_teng dim_sum sichuan shanghai congee chiu_chow hakka",
-  "麵食／粉麵":"noodle noodles",
-  "火鍋":"hot_pot hotpot shabu_shabu",
+  "麵食／粉麵":"noodle noodles","火鍋":"hot_pot hotpot shabu_shabu",
   "日本菜":"japanese sushi ramen izakaya udon soba tempura yakiniku tonkatsu okonomiyaki teppanyaki yakitori donburi kaiseki",
-  "韓國菜":"korean korean_bbq",
-  "台灣菜":"taiwanese",
-  "東南亞":"thai vietnamese indonesian malaysian singaporean filipino burmese cambodian laotian",
-  "亞洲菜":"asian",
+  "韓國菜":"korean korean_bbq","台灣菜":"taiwanese",
+  "東南亞":"thai vietnamese indonesian malaysian singaporean filipino burmese cambodian laotian","亞洲菜":"asian",
   "印度／南亞":"indian pakistani nepalese sri_lankan bangladeshi afghan",
   "中東／土耳其":"turkish lebanese arab middle_eastern persian iranian israeli kebab falafel shawarma",
-  "意大利菜／薄餅":"italian pizza pasta",
-  "法國菜":"french crepe",
-  "西班牙／葡萄牙菜":"spanish tapas catalan portuguese",
+  "意大利菜／薄餅":"italian pizza pasta","法國菜":"french crepe","西班牙／葡萄牙菜":"spanish tapas catalan portuguese",
   "德國／中歐菜":"german austrian czech polish hungarian swiss",
   "歐洲其他":"greek mediterranean russian ukrainian dutch belgian scandinavian danish swedish norwegian british english irish european balkan croatian bulgarian georgian",
   "美式／西式":"american burger steak_house bbq barbecue western sandwich international fish_and_chips chicken wings brunch breakfast diner hot_dog",
   "墨西哥／拉美":"mexican tex-mex latin_american peruvian brazilian argentinian colombian venezuelan cuban caribbean tacos burrito churro",
-  "非洲菜":"african ethiopian moroccan egyptian nigerian south_african",
-  "海鮮":"seafood fish oyster",
-  "素食":"vegetarian vegan",
+  "非洲菜":"african ethiopian moroccan egyptian nigerian south_african","海鮮":"seafood fish oyster","素食":"vegetarian vegan",
   "甜品／飲品":"dessert ice_cream cake bubble_tea tea coffee_shop coffee bakery juice waffle donut pancake chocolate smoothie pastry"
 };
-const CUISINE_MAP = {};
-Object.entries(CUISINE_GROUPS).forEach(([label,tags])=>{
-  tags.split(" ").forEach(t=>{ CUISINE_MAP[t] = label; });
-});
+const CMAP = {};
+Object.entries(CUISINE_GROUPS).forEach(([l,t])=>t.split(" ").forEach(x=>{ CMAP[x]=l; }));
 
-/* ================= 狀態 ================= */
-let center = null;
-let tz = null;
-let effRadius = 5000;
-let liveItems = [];
-let curated = [];
-let guideFilter = null;
-let lastPickedId = null;
-let currentFood = null;
-let picking = false;
-let fetching = false;
-let mealTouched = false;
-let shown = PAGE;
+const TYPES = ["火鍋","日本料理","壽司","拉麵","燒肉","茶餐廳","點心","粉麵","泰國菜","越南菜","韓國菜","印度菜","意大利菜","薄餅","漢堡","咖啡店","糖水甜品","川菜","扒房","海鮮","素食","居酒屋","燒味飯","沙律輕食"];
 
-/* ================= 工具 ================= */
-function readJSON(key,fallback){
-  try{ const v = JSON.parse(localStorage.getItem(key)||"null"); return v ?? fallback; }
-  catch(e){ return fallback; }
-}
-const geoCache = readJSON(STORE.geo,{}) || {};
-function saveGeoCache(){
-  try{ localStorage.setItem(STORE.geo,JSON.stringify(geoCache)); }catch(e){}
-}
+/* ---------- 狀態 ---------- */
+let center = null, tz = null, effRadius = 5000;
+let items = [], guideFilter = null, lastId = null, current = null;
+let picking = false, searching = false, mealTouched = false, shown = PAGE;
+const geoCache = readJSON(K.geo,{}) || {};
+const stat = readJSON(K.stat,{}) || {};
+let recent = readJSON(K.recent,[]); if(!Array.isArray(recent)) recent = [];
+let settings = Object.assign({theme:"light",randomMode:"balanced",nameLang:"zh",place:"黃大仙",radius:5000},readJSON(K.settings,{})||{});
 
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function haversine(lat1,lon1,lat2,lon2){
-  const R = 6371, rad = Math.PI/180;
-  const dLat = (lat2-lat1)*rad, dLon = (lon2-lon1)*rad;
-  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
-  return 2*R*Math.asin(Math.sqrt(a));
-}
-function fmt(min){
-  const x = min % 1440;
-  return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
-}
-function rText(r){ return r>=1000 ? (r/1000)+" 公里" : r+" 米"; }
-function daysSince(ts){
-  if(!ts) return 999;
-  return Math.max(0,Math.floor((Date.now()-ts)/86400000));
-}
-function makeBtn(text,cls,fn){
-  const b = document.createElement("button");
-  b.className = "small " + cls;
-  b.textContent = text;
-  b.onclick = fn;
-  return b;
-}
-function priceText(f){ return f.p==null ? "價錢未知" : `約 HK$${f.p}`; }
-function ratingText(f){
-  if(f.g==null) return "";
-  return `⭐ Google ${Number(f.g).toFixed(1)}${f.gn?`（${f.gn}）`:""}${f.gn && f.gn<30 ? " 樣本少" : ""}`;
-}
-function ratingScore(f){
-  if(f.g==null) return null;
-  const n = f.gn||0;
-  return (f.g*n + 3.8*20)/(n+20);
-}
+/* ---------- 工具 ---------- */
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hav(a,b,c,d){ const R=6371,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r; const x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+const fmt = m => { const x=m%1440; return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0"); };
+const rText = r => r>=1000 ? (r/1000)+" 公里" : r+" 米";
+const daysSince = ts => ts ? Math.max(0,Math.floor((Date.now()-ts)/864e5)) : 999;
+function btn(text,cls,fn){ const b=document.createElement("button"); b.className="sm "+cls; b.textContent=text; b.onclick=fn; return b; }
+const priceText = f => f.p==null ? "價錢未知" : "約 HK$"+f.p;
+const ratingText = f => f.g==null ? "" : `⭐ ${Number(f.g).toFixed(1)}（${f.gn}）${f.gn<30?" 樣本少":""}`;
+const ratingScore = f => f.g==null ? null : (f.g*f.gn+3.8*20)/(f.gn+20);
+function dispName(f){ const p=settings.nameLang; if(p==="zh") return f.nz||f.n; if(p==="en") return f.ne||f.n; return f.n; }
+function altName(f){ const d=dispName(f); return [f.n,f.nz,f.ne].find(x=>x&&x!==d)||""; }
 
-/* ================= 名稱語言 ================= */
-function dispName(f){
-  const pref = settings.nameLang;
-  if(pref==="zh") return f.nz || f.n;
-  if(pref==="en") return f.ne || f.n;
-  return f.n;
-}
-function altName(f){
-  const d = dispName(f);
-  return [f.n,f.nz,f.ne].find(x=>x && x!==d) || "";
-}
-function allNames(f){
-  return [f.n,f.nz,f.ne].filter(Boolean).join(" ").toLowerCase();
-}
-
-/* ================= 當地時間 ================= */
-let nowMemo = {t:0,v:null};
+/* ---------- 當地時間 ---------- */
+let memo = {t:0,v:null};
 function placeNow(){
-  const t = Date.now();
-  if(nowMemo.v && t-nowMemo.t<15000) return nowMemo.v;
-
-  const d = new Date();
-  let v = {day:d.getDay(),m:d.getHours()*60+d.getMinutes(),label:"裝置時間"};
+  const t=Date.now();
+  if(memo.v && t-memo.t<15000) return memo.v;
+  const d=new Date();
+  let v={day:d.getDay(),m:d.getHours()*60+d.getMinutes(),label:"你裝置嘅時間"};
   if(tz){
     try{
-      const parts = new Intl.DateTimeFormat("en-US",{
-        timeZone:tz,weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"
-      }).formatToParts(d);
-      const get = type => parts.find(p=>p.type===type)?.value;
-      v = {
-        day:WD[get("weekday")] ?? d.getDay(),
-        m:(Number(get("hour"))%24)*60 + Number(get("minute")),
-        label:tz
-      };
+      const parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(d);
+      const g=k=>parts.find(p=>p.type===k)?.value;
+      v={day:WD[g("weekday")]??d.getDay(),m:(Number(g("hour"))%24)*60+Number(g("minute")),label:tz};
     }catch(e){}
+  }else if(center){
+    const off=Math.round(center.lon/15), x=new Date(t+off*36e5);
+    v={day:x.getUTCDay(),m:x.getUTCHours()*60+x.getUTCMinutes(),label:"按經度估算 UTC"+(off>=0?"+":"")+off};
   }
-  nowMemo = {t,v};
-  return v;
+  memo={t,v}; return v;
 }
-function resetNowMemo(){ nowMemo = {t:0,v:null}; }
-function mealNow(){
-  const h = placeNow().m/60;
-  return h<10 ? "早餐" : h<15 ? "午餐" : h<21 ? "晚餐" : "宵夜";
-}
+const mealNow = () => { const h=placeNow().m/60; return h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜"; };
 
+/* ---------- 網絡 ---------- */
+async function xfetch(url,opts={},ms=20000){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
+  try{ return await fetch(url,Object.assign({},opts,{signal:c.signal})); }
+  finally{ clearTimeout(t); }
+}
 async function getTZ(lat,lon){
-  const key = `tz:${lat.toFixed(1)},${lon.toFixed(1)}`;
+  const key=`tz:${lat.toFixed(1)},${lon.toFixed(1)}`;
   if(geoCache[key]) return geoCache[key];
   try{
-    const ctrl = new AbortController();
-    const timer = setTimeout(()=>ctrl.abort(),8000);
-    const res = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`,
-      {signal:ctrl.signal}
-    );
-    clearTimeout(timer);
+    const res=await xfetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`,{},8000);
     if(!res.ok) return null;
-    const data = await res.json();
-    if(data.timezone){
-      geoCache[key] = data.timezone;
-      saveGeoCache();
-      return data.timezone;
-    }
+    const j=await res.json();
+    if(j.timezone){ geoCache[key]=j.timezone; writeJSON(K.geo,geoCache); return j.timezone; }
   }catch(e){}
   return null;
 }
+async function geocode(q){
+  const text=q.trim();
+  const m=text.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);
+  if(m) return {name:`座標 ${m[1]},${m[2]}`,lat:Number(m[1]),lon:Number(m[2])};
+  if(PRESETS[text]) return {name:text,lat:PRESETS[text][0],lon:PRESETS[text][1]};
+  const ck="q:"+text.toLowerCase();
+  if(geoCache[ck]) return geoCache[ck];
+  const res=await xfetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=zh-HK,en&q="+encodeURIComponent(text),{},15000);
+  if(!res.ok) throw new Error("地名搜尋失敗（HTTP "+res.status+"）");
+  const j=await res.json();
+  if(!j.length) throw new Error("搵唔到呢個地點");
+  const g={name:text,lat:Number(j[0].lat),lon:Number(j[0].lon)};
+  geoCache[ck]=g; writeJSON(K.geo,geoCache);
+  return g;
+}
+async function fetchOverpass(lat,lon,radius,progress){
+  const ar=`(around:${radius},${lat},${lon})`;
+  const q=`[out:json][50];(nwr["amenity"~"^(restaurant|fast_food|cafe|food_court|bar|pub|ice_cream|biergarten)$"]["name"]${ar};nwr["shop"~"^(bakery|pastry|confectionery)$"]["name"]${ar};);out center ${MAXEL};`;
+  const errs=[];
+  for(const ep of OVERPASS){
+    const host=ep.split("/")[2];
+    for(const mode of ["POST","GET"]){
+      try{
+        progress&&progress(`連線 ${host}（${mode}）…`);
+        const res = mode==="POST"
+          ? await xfetch(ep,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(q)},55000)
+          : await xfetch(ep+"?data="+encodeURIComponent(q),{},55000);
+        if(!res.ok){
+          const t=await res.text().catch(()=>"");
+          const e=new Error("HTTP "+res.status+" "+t.replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,100));
+          e.http=true; throw e;
+        }
+        const j=await res.json();
+        return j.elements||[];
+      }catch(e){
+        errs.push(`${host} ${mode}：${e.message}`);
+        if(e.http) break;
+      }
+    }
+  }
+  throw new Error(errs.slice(-3).join(" ｜ "));
+}
 
-/* ================= 營業時間 ================= */
-const MEAL_WIN = {早餐:[360,630],午餐:[660,900],晚餐:[1050,1260],宵夜:[1260,1680]};
-const DMAP = {Mo:1,Tu:2,We:3,Th:4,Fr:5,Sa:6,Su:0};
-
+/* ---------- 營業時間 ---------- */
+const MEAL_WIN={早餐:[360,630],午餐:[660,900],晚餐:[1050,1260],宵夜:[1260,1680]};
+const DMAP={Mo:1,Tu:2,We:3,Th:4,Fr:5,Sa:6,Su:0};
 function parseSegs(s){
-  if(!s || s==="x") return [];
-  return s.split(",").map(seg=>{
-    const [a,b] = seg.split("-").map(t=>{
-      const [h,m] = t.split(":").map(Number);
-      return h*60+m;
-    });
-    return [a, b<=a ? b+1440 : b];
-  });
+  if(!s||s==="x") return [];
+  return s.split(",").map(seg=>{ const [a,b]=seg.split("-").map(t=>{ const [h,m]=t.split(":").map(Number); return h*60+m; }); return [a,b<=a?b+1440:b]; });
 }
-function weekFromHrs(hrs,ex){
-  return [0,1,2,3,4,5,6].map(d=>parseSegs(ex && ex[d]!==undefined ? ex[d] : hrs));
-}
-
+const weekFrom=(h,ex)=>[0,1,2,3,4,5,6].map(d=>parseSegs(ex&&ex[d]!==undefined?ex[d]:h));
 function parseOSMHours(str){
   if(!str) return null;
-  const s = str.trim();
+  const s=str.trim();
   if(/^24\/7$/i.test(s)) return Array.from({length:7},()=>[[0,1440]]);
-
-  const week = Array(7).fill(null);
-  let any = false;
-  const norm = x => x.charAt(0).toUpperCase()+x.slice(1,2).toLowerCase();
-
+  const week=Array(7).fill(null); let any=false;
+  const norm=x=>x.charAt(0).toUpperCase()+x.slice(1,2).toLowerCase();
   for(const raw of s.split(";")){
-    const rule = raw.trim();
-    if(!rule) continue;
+    const rule=raw.trim(); if(!rule) continue;
     if(/PH|SH|week|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|\d{4}|sunrise|sunset|\+|\[/i.test(rule)) continue;
-
-    const mm = rule.match(/^(?:([A-Za-z][A-Za-z,\- ]*?)\s+)?(\d.*|off|closed)$/i);
+    const mm=rule.match(/^(?:([A-Za-z][A-Za-z,\- ]*?)\s+)?(\d.*|off|closed)$/i);
     if(!mm) continue;
-
-    let days = [0,1,2,3,4,5,6];
-    let valid = true;
-
+    let days=[0,1,2,3,4,5,6], ok=true;
     if(mm[1]){
-      days = [];
+      days=[];
       for(const tok of mm[1].split(",")){
-        const t = tok.trim();
-        const r = t.match(/^([A-Za-z]{2})-([A-Za-z]{2})$/);
-        if(r && DMAP[norm(r[1])]!==undefined && DMAP[norm(r[2])]!==undefined){
-          let d = DMAP[norm(r[1])];
-          const end = DMAP[norm(r[2])];
-          for(let i=0;i<8;i++){
-            days.push(d);
-            if(d===end) break;
-            d = (d+1)%7;
-          }
-        }else if(/^[A-Za-z]{2}$/.test(t) && DMAP[norm(t)]!==undefined){
-          days.push(DMAP[norm(t)]);
-        }else{
-          valid = false;
-        }
+        const t=tok.trim(), r=t.match(/^([A-Za-z]{2})-([A-Za-z]{2})$/);
+        if(r&&DMAP[norm(r[1])]!==undefined&&DMAP[norm(r[2])]!==undefined){
+          let d=DMAP[norm(r[1])]; const end=DMAP[norm(r[2])];
+          for(let i=0;i<8;i++){ days.push(d); if(d===end) break; d=(d+1)%7; }
+        }else if(/^[A-Za-z]{2}$/.test(t)&&DMAP[norm(t)]!==undefined) days.push(DMAP[norm(t)]);
+        else ok=false;
       }
     }
-    if(!valid) continue;
-
-    let segs = [];
-    const timeStr = mm[2].trim().toLowerCase();
-    if(timeStr!=="off" && timeStr!=="closed"){
-      for(const part of timeStr.split(",")){
-        const t = part.trim().match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
-        if(!t){ valid = false; break; }
-        const a = Number(t[1])*60+Number(t[2]);
-        const b = Number(t[3])*60+Number(t[4]);
-        segs.push([a, b<=a ? b+1440 : b]);
+    if(!ok) continue;
+    let segs=[]; const ts=mm[2].trim().toLowerCase();
+    if(ts!=="off"&&ts!=="closed"){
+      for(const part of ts.split(",")){
+        const t=part.trim().match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
+        if(!t){ ok=false; break; }
+        const a=Number(t[1])*60+Number(t[2]), b=Number(t[3])*60+Number(t[4]);
+        segs.push([a,b<=a?b+1440:b]);
       }
     }
-    if(!valid) continue;
-
-    days.forEach(d=>{ week[d] = segs; });
-    any = true;
+    if(!ok) continue;
+    days.forEach(d=>{ week[d]=segs; }); any=true;
   }
-
-  if(!any) return null;
-  return week.map(x=>x||[]);
+  return any ? week.map(x=>x||[]) : null;
 }
-
 function getStatus(r){
-  if(!r.week) return {open:null,text:"⚪ 營業時間未知（請用 Google Maps 查）"};
-  const {day,m} = placeNow();
-  const today = r.week[day];
-  const yest = r.week[(day+6)%7];
-
-  for(const [,b] of yest){
-    if(b>1440 && m<b-1440) return {open:true,text:`🟢 營業中・至 ${fmt(b)}`};
-  }
-  for(const [a,b] of today){
-    if(m>=a && m<b) return {open:true,text:`🟢 營業中・至 ${fmt(b)}`};
-  }
-  const later = today.find(([a])=>m<a);
+  if(!r.week) return {open:null,text:"⚪ 營業時間未知"};
+  const {day,m}=placeNow(), today=r.week[day], yest=r.week[(day+6)%7];
+  for(const [,b] of yest) if(b>1440&&m<b-1440) return {open:true,text:`🟢 營業中・至 ${fmt(b)}`};
+  for(const [a,b] of today) if(m>=a&&m<b) return {open:true,text:`🟢 營業中・至 ${fmt(b)}`};
+  const later=today.find(([a])=>m<a);
   if(later) return {open:false,text:`🔴 休息中・今日 ${fmt(later[0])} 再開`};
-
-  for(let i=1;i<=7;i++){
-    const n = r.week[(day+i)%7];
-    if(n.length) return {open:false,text:`🔴 休息中・${i===1?"聽日":DAYS[(day+i)%7]} ${fmt(n[0][0])} 開`};
-  }
+  for(let i=1;i<=7;i++){ const n=r.week[(day+i)%7]; if(n.length) return {open:false,text:`🔴 休息中・${i===1?"聽日":DAYS[(day+i)%7]} ${fmt(n[0][0])} 開`}; }
   return {open:false,text:"🔴 休息中"};
 }
-
 function mealsOf(f){
-  if(f.week){
-    return Object.keys(MEAL_WIN).filter(k=>{
-      const [c,d] = MEAL_WIN[k];
-      return f.week.some(segs=>segs.some(([a,b])=>a<d && c<b));
-    });
-  }
-  switch(f.amenity){
+  if(f.week) return Object.keys(MEAL_WIN).filter(k=>{ const [c,d]=MEAL_WIN[k]; return f.week.some(sg=>sg.some(([a,b])=>a<d&&c<b)); });
+  switch(f.kind){
     case "cafe": case "bakery": case "pastry": case "confectionery": return ["早餐","午餐"];
     case "bar": case "pub": case "biergarten": return ["晚餐","宵夜"];
     case "ice_cream": return ["午餐","晚餐","宵夜"];
@@ -582,774 +351,302 @@ function mealsOf(f){
     default: return ["午餐","晚餐"];
   }
 }
-function matchMeal(f,meal){
-  return meal==="all" || mealsOf(f).includes(meal);
-}
 
-/* ================= 香港內置精選（有價錢、營業時間、座標、地圖評分） ================= */
-function B(i,n,lat,lon,a,cat,grp,m,p,v,s,hrs,ex){
-  return {
-    id:"b_"+i,n,nz:n,lat,lon,a,cat,grp,m,p,v,s,src:"精選",amenity:"restaurant",
-    week:weekFromHrs(hrs,ex),fav:false,eatenCount:0,lastEaten:null
-  };
-}
-const CURATED = [
-  B(1,"肥仔銘茶餐廳",22.3361792,114.1954225,"新蒲崗錦榮街9號地舖","港式茶餐廳","中菜／港式","快",57,false,0,"06:45-15:00",{0:"x"}),
-  B(2,"壽司郎",22.3420395,114.1968364,"黃大仙龍翔道110號豪苑3G/F 5號舖","迴轉壽司","日本菜","豐富",125,false,0,"10:30-21:45",{5:"10:30-22:00",6:"10:30-22:00"}),
-  B(3,"炙・宴（荷里活廣場）",22.3405037,114.2021828,"鑽石山龍蟠街荷里活廣場1樓131-133號舖","日式炙燒丼","日本菜","豐富",125,false,0,"11:30-22:00"),
-  B(4,"新泰東南亞餐廳",22.3326443,114.2009061,"啟德雙子匯1期12 Concorde Rd 1404-1405室","泰國／東南亞","東南亞","豐富",150,false,2,"11:30-22:30",{5:"11:30-23:00",6:"11:30-23:00",0:"11:30-23:00"}),
-  B(5,"餓虎藏龍",22.3247291,114.1955971,"啟德體育園運動健康中心4樓","Fusion／酒吧","美式／西式","豐富",220,false,1,"12:00-22:00",{5:"12:00-23:00",6:"12:00-23:00"}),
-  B(6,"小方糖甜品",22.3286982,114.1902734,"九龍城龍崗道23號地下","糖水甜品","甜品／飲品","平嘢",50,true,0,"14:00-02:00"),
-  B(7,"瀛鍋",22.3302789,114.1877955,"九龍城福佬村道82-84號福成閣地下","火鍋","火鍋","豐富",500,false,2,"16:00-02:00"),
-  B(8,"The Salted Pig",22.3195004,114.2084928,"九龍灣宏照道38號MegaBox 11樓12室","西餐","美式／西式","豐富",220,false,0,"11:30-21:30"),
-  B(9,"1986地道越南餐廳",22.3226847,114.189271,"土瓜灣北帝街60號60A舖","越南菜","東南亞","健康",125,false,1,"10:30-22:00"),
-  B(10,"金翠餐廳",22.3235016,114.1683367,"旺角彌敦道749號","港式扒房／茶餐廳","中菜／港式","豐富",120,false,0,"06:30-22:00"),
-  B(11,"阿來泰式（Aroy Khao Man Gai）",22.3198912,114.1703651,"旺角通菜街97號","泰國菜","東南亞","豐富",120,false,2,"12:00-23:00",{0:"12:00-22:30"}),
-  B(12,"一鍋堂（瓊華店）",22.3176776,114.1699487,"旺角彌敦道628號瓊華中心6樓","火鍋","火鍋","豐富",270,false,1,"11:30-01:00",{5:"11:00-01:00",6:"11:00-01:00",0:"11:00-01:00"}),
-  B(13,"旺角甜到漏",22.3166279,114.1725912,"旺角煙廠街31號A鋪","糖水甜品","甜品／飲品","平嘢",40,true,0,"15:00-24:00"),
-  B(14,"鮨優",22.3156867,114.1714577,"旺角登打士街43P-43S號鴻輝大廈","日本壽司／丼","日本菜","豐富",200,false,0,"12:30-22:30"),
-  B(15,"湊湊火鍋・茶憩（家樂坊）",22.3151075,114.1712915,"旺角家樂坊地庫B03號舖","台式火鍋","火鍋","豐富",250,false,1,"12:00-24:00",{6:"12:00-01:00"}),
-  B(16,"紅牛鮮牛海鮮火鍋",22.3156836,114.1711577,"旺角登打士街43H號登打士廣場3樓","牛肉火鍋","火鍋","豐富",325,false,1,"12:00-03:00"),
-  B(17,"一碗糖水",22.3265932,114.166928,"深水埗界限街31號恆順大樓C舖","糖水甜品","甜品／飲品","平嘢",40,true,0,"16:00-24:00",{3:"19:00-24:00"}),
-  B(18,"元気寿司（紅磡）",22.3058456,114.1903341,"紅磡德康街6號G36舖","迴轉壽司","日本菜","快",175,false,0,"11:30-22:30",{6:"11:00-22:30",0:"11:00-22:30"}),
-  B(19,"十二味新派川菜（黃大仙中心）",22.341364,114.192798,"竹園正德街103號黃大仙中心南館1樓101室","四川菜","中菜／港式","平嘢",75,false,2,"11:00-21:30"),
-  B(20,"陳儀興玫瑰餐廳小廚",22.3353245,114.198056,"新蒲崗爵祿街33A-37A號百勝工廠大廈地下","火鍋／小菜","火鍋","豐富",250,false,1,"07:00-24:00",{0:"14:00-24:00"}),
-  B(21,"Nonsense Restaurant & Bar",22.3237637,114.1894981,"土瓜灣北帝街143號4號鋪","亞洲 Fusion／西餐","美式／西式","豐富",180,false,0,"12:00-16:00,17:30-22:00"),
-  B(22,"帕維亞意大利餐廳",22.3303121,114.1914147,"九龍城打鼓嶺道85號","意大利菜","意大利菜／薄餅","豐富",200,false,0,"12:00-15:00,18:00-23:00",{6:"12:00-23:00",0:"12:00-23:00"}),
-  B(23,"Nisugu（西班牙小食）",22.3325958,114.2004235,"啟德協調道12號雙子匯1402室","西班牙菜","西班牙／葡萄牙菜","豐富",230,false,0,"12:00-22:00",{6:"11:30-22:00",0:"11:30-22:00"}),
-  B(24,"日嚐（日式慢煮定食）",22.3062703,114.1857157,"紅磡明安街10號F舖","日式慢煮定食","日本菜","健康",110,false,0,"12:00-21:30"),
-  B(25,"八居酒屋（旺角店）",22.316221,114.1702936,"旺角彌敦道旺角新城5樓","日式居酒屋","日本菜","豐富",250,false,0,"17:30-03:00"),
-  B(26,"QUE（旺角 MOKO）",22.3231937,114.1723194,"旺角太子道西193號MOKO 4樓453號舖","日式西餐","日本菜","豐富",170,false,0,"11:30-22:00"),
-  B(27,"90sLazy（山東街）",22.3176724,114.171387,"旺角山東街50號1-2樓","西餐","美式／西式","豐富",125,false,0,"12:00-22:00"),
-  B(28,"佐敦點心到",22.3036688,114.1698431,"油麻地廟街298號華志大廈地下","點心／粵菜","中菜／港式","平嘢",75,false,0,"07:30-22:00"),
-  B(29,"周記點心＋茶餐廳",22.2869707,114.1388125,"西營盤水街1C-1K號地下H1舖","點心／茶餐廳","中菜／港式","豐富",125,false,0,"10:00-22:30",{6:"09:00-22:30",0:"09:00-22:30"}),
-  B(30,"火蓮花日本餐廳（帝逸酒店28樓）",22.3836887,114.2084894,"沙田源康街1號","日本料理（高價）","日本菜","豐富",500,false,0,"12:00-15:00,18:00-22:30")
+/* ---------- 香港內置精選 ---------- */
+// [id,名,緯,經,地址,類型,分類,心情,價錢,素,時間,例外,評分,評論數]
+const CUR_RAW = [
+[1,"肥仔銘茶餐廳",22.3361792,114.1954225,"新蒲崗錦榮街9號地舖","港式茶餐廳","中菜／港式","快",57,0,"06:45-15:00",{0:"x"},4.1,530],
+[2,"壽司郎",22.3420395,114.1968364,"黃大仙龍翔道110號豪苑3G/F 5號舖","迴轉壽司","日本菜","豐富",125,0,"10:30-21:45",{5:"10:30-22:00",6:"10:30-22:00"},4.0,765],
+[3,"炙・宴（荷里活廣場）",22.3405037,114.2021828,"鑽石山龍蟠街荷里活廣場1樓131-133號舖","日式炙燒丼","日本菜","豐富",125,0,"11:30-22:00",null,4.3,196],
+[4,"新泰東南亞餐廳",22.3326443,114.2009061,"啟德雙子匯1期1404-1405室","泰國／東南亞","東南亞","豐富",150,0,"11:30-22:30",{5:"11:30-23:00",6:"11:30-23:00",0:"11:30-23:00"},4.3,344],
+[5,"餓虎藏龍",22.3247291,114.1955971,"啟德體育園運動健康中心4樓","Fusion／酒吧","美式／西式","豐富",220,0,"12:00-22:00",{5:"12:00-23:00",6:"12:00-23:00"},4.6,513],
+[6,"小方糖甜品",22.3286982,114.1902734,"九龍城龍崗道23號地下","糖水甜品","甜品／飲品","平嘢",50,1,"14:00-02:00",null,3.8,493],
+[7,"瀛鍋",22.3302789,114.1877955,"九龍城福佬村道82-84號福成閣地下","火鍋","火鍋","豐富",500,0,"16:00-02:00",null,4.4,239],
+[8,"The Salted Pig",22.3195004,114.2084928,"九龍灣宏照道38號MegaBox 11樓12室","西餐","美式／西式","豐富",220,0,"11:30-21:30",null,4.2,243],
+[9,"1986地道越南餐廳",22.3226847,114.189271,"土瓜灣北帝街60號60A舖","越南菜","東南亞","健康",125,0,"10:30-22:00",null,4.4,642],
+[10,"金翠餐廳",22.3235016,114.1683367,"旺角彌敦道749號","港式扒房／茶餐廳","中菜／港式","豐富",120,0,"06:30-22:00",null,3.6,802],
+[11,"阿來泰式",22.3198912,114.1703651,"旺角通菜街97號","泰國菜","東南亞","豐富",120,0,"12:00-23:00",{0:"12:00-22:30"},4.3,948],
+[12,"一鍋堂（瓊華店）",22.3176776,114.1699487,"旺角彌敦道628號瓊華中心6樓","火鍋","火鍋","豐富",270,0,"11:30-01:00",{5:"11:00-01:00",6:"11:00-01:00",0:"11:00-01:00"},4.1,276],
+[13,"旺角甜到漏",22.3166279,114.1725912,"旺角煙廠街31號A鋪","糖水甜品","甜品／飲品","平嘢",40,1,"15:00-24:00",null,4.8,31],
+[14,"鮨優",22.3156867,114.1714577,"旺角登打士街43P-43S號","日本壽司／丼","日本菜","豐富",200,0,"12:30-22:30",null,4.6,48],
+[15,"湊湊火鍋・茶憩",22.3151075,114.1712915,"旺角家樂坊地庫B03號舖","台式火鍋","火鍋","豐富",250,0,"12:00-24:00",{6:"12:00-01:00"},4.9,1138],
+[16,"紅牛鮮牛海鮮火鍋",22.3156836,114.1711577,"旺角登打士街43H號登打士廣場3樓","牛肉火鍋","火鍋","豐富",325,0,"12:00-03:00",null,4.6,85],
+[17,"一碗糖水",22.3265932,114.166928,"深水埗界限街31號恆順大樓C舖","糖水甜品","甜品／飲品","平嘢",40,1,"16:00-24:00",{3:"19:00-24:00"},4.3,52],
+[18,"元気寿司（紅磡）",22.3058456,114.1903341,"紅磡德康街6號G36舖","迴轉壽司","日本菜","快",175,0,"11:30-22:30",{6:"11:00-22:30",0:"11:00-22:30"},3.9,733],
+[19,"十二味新派川菜",22.341364,114.192798,"竹園正德街103號黃大仙中心南館1樓101室","四川菜","中菜／港式","平嘢",75,0,"11:00-21:30",null,4.9,1234],
+[20,"陳儀興玫瑰餐廳小廚",22.3353245,114.198056,"新蒲崗爵祿街33A-37A號百勝工廠大廈地下","火鍋／小菜","火鍋","豐富",250,0,"07:00-24:00",{0:"14:00-24:00"},4.1,625],
+[21,"Nonsense Restaurant & Bar",22.3237637,114.1894981,"土瓜灣北帝街143號4號鋪","亞洲 Fusion／西餐","美式／西式","豐富",180,0,"12:00-16:00,17:30-22:00",null,4.4,251],
+[22,"帕維亞意大利餐廳",22.3303121,114.1914147,"九龍城打鼓嶺道85號","意大利菜","意大利菜／薄餅","豐富",200,0,"12:00-15:00,18:00-23:00",{6:"12:00-23:00",0:"12:00-23:00"},4.1,240],
+[23,"Nisugu（西班牙小食）",22.3325958,114.2004235,"啟德協調道12號雙子匯1402室","西班牙菜","西班牙／葡萄牙菜","豐富",230,0,"12:00-22:00",{6:"11:30-22:00",0:"11:30-22:00"},4.2,238],
+[24,"日嚐（日式慢煮定食）",22.3062703,114.1857157,"紅磡明安街10號F舖","日式慢煮定食","日本菜","健康",110,0,"12:00-21:30",null,3.8,207],
+[25,"八居酒屋（旺角店）",22.316221,114.1702936,"旺角彌敦道旺角新城5樓","日式居酒屋","日本菜","豐富",250,0,"17:30-03:00",null,4.8,592],
+[26,"QUE（旺角 MOKO）",22.3231937,114.1723194,"旺角太子道西193號MOKO 4樓453號","日式西餐","日本菜","豐富",170,0,"11:30-22:00",null,4.5,756],
+[27,"90sLazy（山東街）",22.3176724,114.171387,"旺角山東街50號1-2樓","西餐","美式／西式","豐富",125,0,"12:00-22:00",null,4.4,406],
+[28,"佐敦點心到",22.3036688,114.1698431,"油麻地廟街298號華志大廈地下","點心／粵菜","中菜／港式","平嘢",75,0,"07:30-22:00",null,4.4,3241],
+[29,"周記點心＋茶餐廳",22.2869707,114.1388125,"西營盤水街1C-1K號地下H1舖","點心／茶餐廳","中菜／港式","豐富",125,0,"10:00-22:30",{6:"09:00-22:30",0:"09:00-22:30"},4.1,939],
+[30,"火蓮花日本餐廳",22.3836887,114.2084894,"沙田源康街1號帝逸酒店28樓","日本料理（高價）","日本菜","豐富",500,0,"12:00-15:00,18:00-22:30",null,4.9,211]
 ];
-
-/* 地圖評分（來自搜尋時資料，只作顯示，會隨時間變動） */
-const GRATING = {
-  1:[4.1,530],2:[4.0,765],3:[4.3,196],4:[4.3,344],5:[4.6,513],6:[3.8,493],7:[4.4,239],
-  8:[4.2,243],9:[4.4,642],10:[3.6,802],11:[4.3,948],12:[4.1,276],13:[4.8,31],14:[4.6,48],
-  15:[4.9,1138],16:[4.6,85],17:[4.3,52],18:[3.9,733],19:[4.9,1234],20:[4.1,625],21:[4.4,251],
-  22:[4.1,240],23:[4.2,238],24:[3.8,207],25:[4.8,592],26:[4.5,756],27:[4.4,406],28:[4.4,3241],
-  29:[4.1,939],30:[4.9,211]
-};
-CURATED.forEach(o=>{
-  const r = GRATING[o.id.slice(2)];
-  if(r){ o.g = r[0]; o.gn = r[1]; }
-});
-
-/* ================= 收藏／食過紀錄 ================= */
-const rstat = readJSON(STORE.rstat,{}) || {};
-function applyStat(o){
-  const s = rstat[o.id];
-  if(s){ o.fav = !!s.fav; o.eatenCount = s.c||0; o.lastEaten = s.last||null; }
-}
+const CURATED = CUR_RAW.map(r=>({
+  id:"b"+r[0],n:r[1],nz:r[1],ne:"",lat:r[2],lon:r[3],a:r[4],cat:r[5],grp:r[6],m:r[7],p:r[8],v:!!r[9],
+  week:weekFrom(r[10],r[11]),src:"精選",kind:"restaurant",g:r[12],gn:r[13],fav:false,c:0,last:null
+}));
 CURATED.forEach(applyStat);
-
-function saveRStat(){
-  [...CURATED,...liveItems].forEach(o=>{
-    if(o.fav || o.eatenCount) rstat[o.id] = {fav:o.fav,c:o.eatenCount,last:o.lastEaten};
-    else delete rstat[o.id];
-  });
-  localStorage.setItem(STORE.rstat,JSON.stringify(rstat));
+function applyStat(o){ const s=stat[o.id]; if(s){ o.fav=!!s.f; o.c=s.c||0; o.last=s.l||null; } }
+function saveStat(){
+  [...CURATED,...items.filter(x=>x.src!=="精選")].forEach(o=>{ if(o.fav||o.c) stat[o.id]={f:o.fav,c:o.c,l:o.last}; else delete stat[o.id]; });
+  writeJSON(K.stat,stat);
 }
+function save(){ writeJSON(K.recent,recent); writeJSON(K.settings,settings); }
 
-let recent = readJSON(STORE.recent,[]);
-if(!Array.isArray(recent)) recent = [];
-
-let settings = Object.assign({
-  theme:"light",randomMode:"balanced",avoidCount:5,favoriteWeight:2,afterPick:"record",
-  place:"黃大仙",radius:5000,nameLang:"zh"
-}, readJSON(STORE.settings,{}) || {});
-
-function save(){
-  localStorage.setItem(STORE.recent,JSON.stringify(recent));
-  localStorage.setItem(STORE.settings,JSON.stringify(settings));
-}
-function saveSettings(){
-  settings.place = $("place").value;
-  settings.radius = Number($("radius").value);
-  save();
-}
-function applySettings(){
-  document.documentElement.dataset.theme = settings.theme;
-  $("themeBtn").textContent = settings.theme==="dark" ? "☀️ 返回淺色" : "🌙 深色模式";
-  $("randomMode").value = settings.randomMode;
-  $("nameLang").value = settings.nameLang || "zh";
-  $("avoidCount").value = settings.avoidCount;
-  $("favoriteWeight").value = settings.favoriteWeight;
-  $("afterPick").value = settings.afterPick;
-  $("place").value = settings.place || "黃大仙";
-  $("radius").value = String(settings.radius || 5000);
-}
-
-/* ================= OSM 資料轉換 ================= */
-function cuisineInfo(tags){
-  const tagsList = (tags.cuisine||"").toLowerCase().split(";").map(s=>s.trim()).filter(Boolean);
-  const labels = [];
-  tagsList.forEach(t=>{
-    const l = CUISINE_MAP[t] || t.replace(/_/g," ");
-    if(!labels.includes(l)) labels.push(l);
-  });
-
-  let grp = null;
-  for(const t of tagsList){
-    if(CUISINE_MAP[t]){ grp = CUISINE_MAP[t]; break; }
-  }
+/* ---------- OSM 轉換 ---------- */
+function cuisineInfo(t){
+  const list=(t.cuisine||"").toLowerCase().split(";").map(s=>s.trim()).filter(Boolean);
+  const labels=[]; list.forEach(x=>{ const l=CMAP[x]||x.replace(/_/g," "); if(!labels.includes(l)) labels.push(l); });
+  let grp=null; for(const x of list) if(CMAP[x]){ grp=CMAP[x]; break; }
   if(!grp){
-    const a = tags.amenity;
-    if(tags.shop) grp = "甜品／飲品";
-    else if(a==="cafe") grp = "咖啡店";
-    else if(a==="ice_cream") grp = "甜品／飲品";
-    else if(a==="fast_food") grp = "快餐";
-    else if(a==="bar"||a==="pub"||a==="biergarten") grp = "酒吧";
-    else if(a==="food_court") grp = "美食廣場";
-    else grp = "餐廳（未標菜式）";
+    const a=t.amenity;
+    grp = t.shop?"甜品／飲品": a==="cafe"?"咖啡店": a==="ice_cream"?"甜品／飲品": a==="fast_food"?"快餐": (a==="bar"||a==="pub"||a==="biergarten")?"酒吧": a==="food_court"?"美食廣場":"餐廳（未標菜式）";
   }
-  return {grp,cat:labels.length ? labels.join("／") : grp};
+  return {grp,cat:labels.length?labels.join("／"):grp};
+}
+function osmItem(el){
+  const t=el.tags||{}, lat=el.lat??el.center?.lat, lon=el.lon??el.center?.lon;
+  if(lat==null||lon==null) return null;
+  const nz=t["name:zh-Hant"]||t["name:zh-HK"]||t["name:zh"]||t["name:zh-Hans"]||"", ne=t["name:en"]||"";
+  const n=t.name||nz||ne; if(!n) return null;
+  const kind=t.amenity||t.shop, {grp,cat}=cuisineInfo(t);
+  const v=["yes","only"].includes(t["diet:vegetarian"])||t["diet:vegan"]==="yes"||/vegetarian|vegan/.test(t.cuisine||"");
+  const addr=t["addr:full"]||[t["addr:housenumber"],t["addr:street"]].filter(Boolean).join(" ")||"";
+  const o={id:`o${el.type[0]}${el.id}`,n,nz,ne,lat,lon,a:addr||"（OSM 未有地址）",cat,grp,
+    m:v?"健康":kind==="fast_food"?"快":(kind==="cafe"||t.shop)?"平嘢":"豐富",p:null,v,
+    week:parseOSMHours(t.opening_hours),src:"OSM",kind,g:null,gn:0,fav:false,c:0,last:null};
+  applyStat(o); return o;
 }
 
-function osmToItem(el){
-  const t = el.tags||{};
-  const lat = el.lat ?? el.center?.lat;
-  const lon = el.lon ?? el.center?.lon;
-  if(lat==null || lon==null) return null;
-
-  const nz = t["name:zh-Hant"] || t["name:zh-HK"] || t["name:zh"] || t["name:zh-Hans"] || "";
-  const ne = t["name:en"] || "";
-  const n = t.name || nz || ne;
-  if(!n) return null;
-
-  const kind = t.amenity || t.shop;
-  const {grp,cat} = cuisineInfo(t);
-  const veg = ["yes","only"].includes(t["diet:vegetarian"]) || t["diet:vegan"]==="yes" || /vegetarian|vegan/.test(t.cuisine||"");
-  const addr = t["addr:full"] || [t["addr:housenumber"],t["addr:street"]].filter(Boolean).join(" ") || "";
-  const mood = veg ? "健康" : kind==="fast_food" ? "快" : (kind==="cafe"||t.shop) ? "平嘢" : "豐富";
-
-  const o = {
-    id:`o:${el.type[0]}${el.id}`,n,nz,ne,lat,lon,
-    a:addr || "（OSM 未有地址）",
-    cat,grp,m:mood,p:null,v:veg,s:null,src:"OSM",amenity:kind,
-    week:parseOSMHours(t.opening_hours),
-    fav:false,eatenCount:0,lastEaten:null
-  };
-  applyStat(o);
-  return o;
-}
-
-function rebuildItems(elements){
-  const cur = CURATED.filter(o=>haversine(center.lat,center.lon,o.lat,o.lon)<=effRadius/1000);
-  const osm = [];
-  const seen = new Set();
-
-  elements.forEach(el=>{
-    const o = osmToItem(el);
-    if(!o || seen.has(o.id)) return;
-    seen.add(o.id);
-    const dup = cur.some(c=>haversine(c.lat,c.lon,o.lat,o.lon)<0.06);
-    if(!dup) osm.push(o);
-  });
-
-  curated = cur;
-  liveItems = osm;
-  [...curated,...liveItems].forEach(o=>{
-    o.dist = haversine(center.lat,center.lon,o.lat,o.lon);
-  });
-}
-
-/* ================= 地點同搜尋 ================= */
-async function geocode(q){
-  const text = q.trim();
-  const m = text.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);
-  if(m) return {name:`座標 ${m[1]},${m[2]}`,lat:Number(m[1]),lon:Number(m[2])};
-  if(PRESETS[text]) return {name:text,lat:PRESETS[text][0],lon:PRESETS[text][1]};
-  const ck = "q:"+text.toLowerCase();
-  if(geoCache[ck]) return geoCache[ck];
-
-  const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=zh-HK,en&q="+encodeURIComponent(text);
-  const res = await fetch(url);
-  if(!res.ok) throw new Error("地名搜尋失敗 ("+res.status+")");
-  const data = await res.json();
-  if(!data.length) throw new Error("搵唔到呢個地點");
-  const g = {name:text,lat:Number(data[0].lat),lon:Number(data[0].lon)};
-  geoCache[ck] = g;
-  saveGeoCache();
-  return g;
-}
-
-async function fetchOverpass(lat,lon,radius){
-  const around = `(around:${radius},${lat},${lon})`;
-  const q =
-    `[out:json][60];(` +
-    `nwr["amenity"~"^(restaurant|fast_food|cafe|food_court|bar|pub|ice_cream|biergarten)$"]["name"]${around};` +
-    `nwr["shop"~"^(bakery|pastry|confectionery)$"]["name"]${around};` +
-    `);out center ${MAX_ELEMENTS};`;
-
-  let lastErr = null;
-  for(const ep of OVERPASS){
-    try{
-      const ctrl = new AbortController();
-      const timer = setTimeout(()=>ctrl.abort(),70000);
-      const res = await fetch(ep,{
-        method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
-        body:"data="+encodeURIComponent(q),
-        signal:ctrl.signal
-      });
-      clearTimeout(timer);
-      if(!res.ok){
-        const t = await res.text().catch(()=> "");
-        throw new Error("伺服器回應 "+res.status+" "+t.replace(/<[^>]*>/g," ").slice(0,150));
-      }
-      const data = await res.json();
-      return data.elements||[];
-    }catch(e){
-      lastErr = new Error(ep.split("/")[2]+"："+e.message);
-    }
-  }
-  throw lastErr || new Error("連線失敗");
-}
-
-async function searchNearby(){
-  if(fetching) return;
-  fetching = true;
-  $("searchBtn").disabled = true;
-  $("shortlist").replaceChildren();
-  guideFilter = null;
-  shown = PAGE;
-
-  const wanted = Number($("radius").value);
-  effRadius = wanted;
-
+/* ---------- 搜尋 ---------- */
+function setStatus(t){ $("status").textContent=t; }
+async function search(){
+  if(searching) return;
+  searching=true; $("searchBtn").disabled=true; $("shortlist").replaceChildren(); guideFilter=null; shown=PAGE;
+  effRadius=Number($("radius").value);
+  let failMsg="", elements=[], shrunk=false;
   try{
-    $("geoStatus").textContent = "搜尋地點中…";
-    center = await geocode($("place").value || "黃大仙");
-
-    const tzPromise = getTZ(center.lat,center.lon);
-    $("geoStatus").textContent = `搵緊「${center.name}」半徑 ${rText(effRadius)}內所有餐飲場所（範圍大可能要等 10 至 40 秒）…`;
-
-    let elements = [];
-    let failed = false;
-    let shrunk = false;
-    let failMsg = "";
-
-    for(let attempt=0; attempt<4; attempt++){
-      try{
-        elements = await fetchOverpass(center.lat,center.lon,effRadius);
-      }catch(e){
-        failed = true;
-        failMsg = e.message;
-        break;
-      }
-      if(elements.length<MAX_ELEMENTS || effRadius<=500) break;
-      effRadius = Math.max(500,Math.floor(effRadius/2));
-      shrunk = true;
-      $("geoStatus").textContent = `餐廳太多，自動縮細範圍到 ${rText(effRadius)} 重新搜尋…`;
+    setStatus("搜尋地點中…");
+    center=await geocode($("place").value||"黃大仙");
+    const tzP=getTZ(center.lat,center.lon);
+    for(let i=0;i<4;i++){
+      try{ elements=await fetchOverpass(center.lat,center.lon,effRadius,m=>setStatus(`搵緊「${center.name}」半徑 ${rText(effRadius)}內餐廳…${m}`)); failMsg=""; }
+      catch(e){ failMsg=e.message; elements=[]; break; }
+      if(elements.length<MAXEL||effRadius<=500) break;
+      effRadius=Math.max(500,Math.floor(effRadius/2)); shrunk=true;
+      setStatus(`餐廳太多，自動縮細範圍到 ${rText(effRadius)} 重新搜尋…`);
     }
-
-    tz = await tzPromise;
-    resetNowMemo();
-    rebuildItems(failed ? [] : elements);
-
-    if(!mealTouched) $("meal").value = mealNow();
-
-    const pn = placeNow();
-    const timeInfo = `當地時間 ${fmt(pn.m)}（${pn.label==="裝置時間" ? "未能取得當地時區，暫用你裝置時間" : pn.label}）`;
-    const capNote = elements.length>=MAX_ELEMENTS ? `（已達上限 ${MAX_ELEMENTS} 間，建議縮細範圍）` : "";
-    const shrinkNote = shrunk ? `；因餐廳太多，範圍已自動縮到 ${rText(effRadius)}` : "";
-
-    $("geoStatus").textContent = failed
-      ? `⚠️ 即時搜尋失敗：${failMsg}。${curated.length ? "暫時只顯示內置精選 "+curated.length+" 間。" : ""}`
-      : `📍 ${center.name}（${center.lat.toFixed(4)}, ${center.lon.toFixed(4)}）半徑 ${rText(effRadius)}：OSM ${liveItems.length} 間${curated.length?" ＋ 精選 "+curated.length+" 間":""}${shrinkNote}${capNote}。${timeInfo}`;
-
-    saveSettings();
+    tz=await tzP; memo={t:0,v:null};
+    const cur=CURATED.filter(o=>hav(center.lat,center.lon,o.lat,o.lon)<=effRadius/1000);
+    const seen=new Set(), osm=[];
+    elements.forEach(el=>{ const o=osmItem(el); if(!o||seen.has(o.id)) return; seen.add(o.id); if(!cur.some(c=>hav(c.lat,c.lon,o.lat,o.lon)<0.06)) osm.push(o); });
+    items=[...cur,...osm];
+    items.forEach(o=>{ o.dist=hav(center.lat,center.lon,o.lat,o.lon); });
+    if(!mealTouched) $("meal").value=mealNow();
+    const pn=placeNow();
+    setStatus(failMsg
+      ? `⚠️ 即時搜尋失敗：${failMsg}。${cur.length?"暫時只有內置精選 "+cur.length+" 間；":""}你仍然可以撳「🧭 直接抽菜式類型」，或撳「🛠 連線測試」睇邊個連線有問題。`
+      : `📍 ${center.name}（${center.lat.toFixed(3)}, ${center.lon.toFixed(3)}）半徑 ${rText(effRadius)}：OSM ${osm.length} 間${cur.length?" ＋ 精選 "+cur.length+" 間":""}${shrunk?"（因餐廳太多已自動縮細範圍）":""}。當地時間 ${fmt(pn.m)}（${pn.label}）`);
+    settings.place=$("place").value; settings.radius=Number($("radius").value); save();
   }catch(e){
-    $("geoStatus").textContent = "⚠️ "+e.message+"。可以用快速選擇，或輸入座標（例如 35.68,139.76）。";
+    setStatus("⚠️ "+e.message+"。可改用快速選擇，或輸入座標（例如 35.68,139.76）。");
+    if(center){ items=CURATED.filter(o=>hav(center.lat,center.lon,o.lat,o.lon)<=effRadius/1000); items.forEach(o=>{o.dist=hav(center.lat,center.lon,o.lat,o.lon);}); }
   }finally{
-    fetching = false;
-    $("searchBtn").disabled = false;
-    renderDB();
-    renderStats();
+    searching=false; $("searchBtn").disabled=false; renderAll();
   }
 }
-
 function useGPS(){
-  if(!navigator.geolocation){
-    alert("你嘅瀏覽器不支援定位。");
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    pos=>{
-      const {latitude,longitude} = pos.coords;
-      $("place").value = `${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-      searchNearby();
-    },
-    ()=>alert("無法取得位置，請檢查瀏覽器定位權限。"),
-    {enableHighAccuracy:true,timeout:8000}
-  );
+  if(!navigator.geolocation){ alert("你嘅瀏覽器不支援定位。"); return; }
+  navigator.geolocation.getCurrentPosition(p=>{ $("place").value=`${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`; search(); },()=>alert("無法取得位置（可能被瀏覽器或預覽視窗禁止）。"),{enableHighAccuracy:true,timeout:8000});
 }
-
+async function runDiag(){
+  const box=$("diag"); box.classList.remove("hidden"); box.innerHTML="測試中…";
+  const lines=[];
+  let st="✅ 可用"; try{ localStorage.setItem("_t","1"); localStorage.removeItem("_t"); }catch(e){ st="⚠️ 被禁止（改用記憶體，重新載入後紀錄會消失）"; }
+  lines.push("本機儲存："+st);
+  const tests=[
+    ["Overpass（搵餐廳）","https://overpass-api.de/api/status"],
+    ["Overpass 備用","https://overpass.kumi.systems/api/status"],
+    ["Nominatim（搜尋地名）","https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Hong+Kong"],
+    ["Open-Meteo（當地時區）","https://api.open-meteo.com/v1/forecast?latitude=22.3&longitude=114.2&current=temperature_2m&timezone=auto"]
+  ];
+  for(const [name,url] of tests){
+    try{ const r=await xfetch(url,{},12000); lines.push(`${name}：${r.ok?"✅":"⚠️"} HTTP ${r.status}`); }
+    catch(e){ lines.push(`${name}：❌ ${e.name==="AbortError"?"逾時":e.message}（連唔到，可能被網絡、預覽視窗或瀏覽器擋住）`); }
+    box.innerHTML=lines.map(esc).join("<br>")+"<br>…";
+  }
+  box.innerHTML=lines.map(esc).join("<br>");
+}
 function fillQuick(){
-  const sel = $("quick");
-  sel.replaceChildren();
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = "選擇城市或地區…";
-  sel.appendChild(first);
-
-  Object.entries(PRESET_GROUPS).forEach(([group,cities])=>{
-    const og = document.createElement("optgroup");
-    og.label = group;
-    Object.keys(cities).forEach(name=>{
-      const o = document.createElement("option");
-      o.value = name;
-      o.textContent = name;
-      og.appendChild(o);
-    });
-    sel.appendChild(og);
+  const s=$("quick"); s.replaceChildren();
+  const f=document.createElement("option"); f.value=""; f.textContent="選擇城市或地區…"; s.appendChild(f);
+  Object.entries(PRESET_GROUPS).forEach(([g,cs])=>{
+    const og=document.createElement("optgroup"); og.label=g;
+    Object.keys(cs).forEach(n=>{ const o=document.createElement("option"); o.value=o.textContent=n; og.appendChild(o); });
+    s.appendChild(og);
   });
-  sel.onchange = ()=>{
-    if(!sel.value) return;
-    $("place").value = sel.value;
-    searchNearby();
-    sel.value = "";
-  };
+  s.onchange=()=>{ if(!s.value) return; $("place").value=s.value; search(); s.value=""; };
 }
 
-/* ================= 抽選 ================= */
-function nearbyItems(){
-  return [...curated,...liveItems];
-}
-
+/* ---------- 抽選 ---------- */
 function getPool(){
-  const meal = $("meal").value;
-  const mood = $("mood").value;
-  const budget = Number($("budget").value);
-  const vegetarian = $("vegetarian").checked;
-  const favoritesOnly = $("favoritesOnly").checked;
-  const openMode = $("openMode").value;
-  const minR = Number($("minRating").value)||0;
-  const incUnr = $("includeUnrated").checked;
-
-  if(!Number.isFinite(budget) || budget<1){
-    alert("請輸入有效預算（港幣），例如 100。");
-    $("budget").focus();
-    return [];
-  }
-
-  let pool = nearbyItems().filter(f=>{
-    if(!matchMeal(f,meal)) return false;
-    if(mood!=="all" && f.m!==mood) return false;
-    if(f.p!=null && f.p>budget) return false;
-    if(vegetarian && !f.v) return false;
-    if(favoritesOnly && !f.fav) return false;
-    if(guideFilter && f.grp!==guideFilter) return false;
-
-    const st = getStatus(f).open;
-    if(openMode==="open" && st!==true) return false;
-    if(openMode==="openOrUnknown" && st===false) return false;
-
-    if(minR>0){
-      if(f.g==null){ if(!incUnr) return false; }
-      else if(f.g<minR) return false;
-    }
+  const meal=$("meal").value, mood=$("mood").value, budget=Number($("budget").value), open=$("openMode").value;
+  const minR=Number($("minRating").value)||0, veg=$("veg").checked, fav=$("favOnly").checked;
+  if(!Number.isFinite(budget)||budget<1){ alert("請輸入有效預算。"); return []; }
+  let pool=items.filter(f=>{
+    if(meal!=="all"&&!mealsOf(f).includes(meal)) return false;
+    if(mood!=="all"&&f.m!==mood) return false;
+    if(f.p!=null&&f.p>budget) return false;
+    if(veg&&!f.v) return false;
+    if(fav&&!f.fav) return false;
+    if(guideFilter&&f.grp!==guideFilter) return false;
+    const st=getStatus(f).open;
+    if(open==="open"&&st!==true) return false;
+    if(open==="openOrUnknown"&&st===false) return false;
+    if(minR>0&&f.g!=null&&f.g<minR) return false;
     return true;
   });
-
-  const avoidN = Math.min(20,Math.max(0,Number($("avoidCount").value)||0));
-  const recentIds = recent.slice(-avoidN).map(r=>r.id);
-
-  if($("avoid").checked){
-    const fresh = pool.filter(f=>!recentIds.includes(f.id));
-    if(fresh.length) pool = fresh;
-  }
-  if($("noRepeat").checked && lastPickedId){
-    const nr = pool.filter(f=>f.id!==lastPickedId);
-    if(nr.length) pool = nr;
-  }
+  if($("avoid").checked){ const ids=recent.slice(-5).map(r=>r.id); const fresh=pool.filter(f=>!ids.includes(f.id)); if(fresh.length) pool=fresh; }
+  if(lastId){ const nr=pool.filter(f=>f.id!==lastId); if(nr.length) pool=nr; }
   return pool;
 }
-
-function weightedPick(pool){
-  const mode = $("randomMode").value;
-  const favWeight = Math.max(1,Number($("favoriteWeight").value)||1);
-
+function wpick(pool){
+  const mode=$("randomMode").value;
   if(mode==="pure") return pool[Math.floor(Math.random()*pool.length)];
-
-  const weights = pool.map(f=>{
-    let w = 1;
-    const days = daysSince(f.lastEaten);
-    const d = f.dist!=null ? f.dist : 2.5;
-    if(mode==="favorite" && f.fav) w *= favWeight;
-    if(mode==="fresh") w *= Math.min(5,1+days/3);
-    if(mode==="nearby") w *= 1/(0.5+d);
-    if(mode==="rating"){
-      const sc = ratingScore(f);
-      w *= sc==null ? 1 : Math.exp((sc-3.8)*2.5);
-    }
-    if(mode==="balanced"){
-      if(f.fav) w *= 1.35;
-      w *= Math.min(2.5,1+days/6);
-    }
-    return w;
+  const w=pool.map(f=>{
+    let x=1; const d=f.dist!=null?f.dist:2.5, ds=daysSince(f.last);
+    if(mode==="nearby") x*=1/(0.5+d);
+    if(mode==="fresh") x*=Math.min(5,1+ds/3);
+    if(mode==="rating"){ const s=ratingScore(f); x*= s==null?1:Math.exp((s-3.8)*2.5); }
+    if(mode==="balanced"){ if(f.fav) x*=1.35; x*=Math.min(2.5,1+ds/6); }
+    return x;
   });
-
-  const total = weights.reduce((a,b)=>a+b,0);
-  let roll = Math.random()*total;
-  for(let i=0;i<pool.length;i++){
-    roll -= weights[i];
-    if(roll<=0) return pool[i];
-  }
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<pool.length;i++){ r-=w[i]; if(r<=0) return pool[i]; }
   return pool[pool.length-1];
 }
-
-function buildLinks(food){
-  const hasAddr = food.a && !food.a.startsWith("（");
-  const q = `${food.n} ${hasAddr ? food.a : food.lat+","+food.lon}`;
-  $("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-
-  const inHK = food.lat>22.1 && food.lat<22.6 && food.lon>113.8 && food.lon<114.5;
-  $("openriceLink").classList.toggle("hidden",!inHK);
-  if(inHK) $("openriceLink").href = `https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(food.nz||food.n)}`;
+function links(f){
+  const q=`${f.n} ${f.a&&!f.a.startsWith("（")?f.a:f.lat+","+f.lon}`;
+  $("mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+  const hk=f.lat>22.1&&f.lat<22.6&&f.lon>113.8&&f.lon<114.5;
+  $("orLink").classList.toggle("hidden",!hk);
+  if(hk) $("orLink").href="https://www.openrice.com/zh/hongkong/restaurants?what="+encodeURIComponent(f.nz||f.n);
   $("links").classList.remove("hidden");
 }
-
-function refreshResultInfo(){
-  const food = currentFood;
-  if(!food) return;
-  const alt = altName(food);
-  let html = "";
-  if(alt) html += `<span class="muted">${escapeHTML(alt)}</span><br>`;
-  html += `${escapeHTML(food.cat)} · ${escapeHTML(food.m)}（估） · ${priceText(food)}`;
-  if(food.dist!=null) html += ` · 距離 ${food.dist.toFixed(1)} 公里`;
-  const rt = ratingText(food);
-  if(rt) html += `<br><span class="rating">${escapeHTML(rt)}</span>`;
-  html += `<br>${getStatus(food).text}<br><span class="muted">📍 ${escapeHTML(food.a)}（${food.src}資料）</span>`;
-  if(food.fav) html += ` <span class="favorite">★ 收藏</span>`;
-  $("info").innerHTML = html;
+function showInfo(){
+  const f=current; if(!f) return;
+  const alt=altName(f); let h="";
+  if(alt) h+=`<span class="muted">${esc(alt)}</span><br>`;
+  h+=`${esc(f.cat)} · ${esc(f.m)}（估） · ${priceText(f)}`;
+  if(f.dist!=null) h+=` · ${f.dist.toFixed(1)} 公里`;
+  const rt=ratingText(f); if(rt) h+=`<br><span class="gold">${esc(rt)}</span>`;
+  h+=`<br>${getStatus(f).text}<br><span class="muted">📍 ${esc(f.a)}（${f.src}）</span>`;
+  if(f.fav) h+=" ★";
+  $("info").innerHTML=h;
 }
-
-function showResult(food){
-  lastPickedId = food.id;
-  currentFood = food;
-  $("result").textContent = dispName(food);
-  refreshResultInfo();
-  buildLinks(food);
-
-  if($("afterPick").value==="record"){
-    food.eatenCount = (food.eatenCount||0)+1;
-    food.lastEaten = Date.now();
-    recent.push({id:food.id,name:dispName(food),time:Date.now()});
-    recent = recent.slice(-20);
-  }
-
-  saveRStat();
-  save();
-  renderRecent();
-  renderDB();
+function show(f){
+  lastId=f.id; current=f; $("result").textContent=dispName(f); showInfo(); links(f);
+  f.c=(f.c||0)+1; f.last=Date.now();
+  recent.push({id:f.id,name:dispName(f),time:Date.now()}); recent=recent.slice(-20);
+  saveStat(); save(); renderAll();
 }
-
-function animatePick(){
+function pick(){
   if(picking) return;
-  const pool = getPool();
-  $("shortlist").replaceChildren();
-
+  const pool=getPool(); $("shortlist").replaceChildren();
   if(!pool.length){
-    $("result").textContent = "搵唔到合適嘅";
-    $("info").textContent = fetching ? "仍在搜尋附近餐廳，請稍後再試" : "可以放寬條件、擴大範圍，或者先撳「搜尋」";
-    $("links").classList.add("hidden");
-    return;
+    $("result").textContent="搵唔到合適嘅";
+    $("info").textContent=items.length?"可以放寬條件，或者擴大範圍":"未有餐廳資料：請先撳「搜尋」，或用「🧭 直接抽菜式類型」";
+    $("links").classList.add("hidden"); return;
   }
-
-  picking = true;
-  $("pickBtn").disabled = true;
-  $("rerollBtn").disabled = true;
-  $("links").classList.add("hidden");
-
-  let count = 0;
-  const timer = setInterval(()=>{
-    $("result").textContent = dispName(weightedPick(pool));
-    count++;
-    if(count>=10){
-      clearInterval(timer);
-      showResult(weightedPick(pool));
-      $("pickBtn").disabled = false;
-      $("rerollBtn").disabled = false;
-      picking = false;
-    }
+  picking=true; $("pickBtn").disabled=$("rerollBtn").disabled=true; $("links").classList.add("hidden");
+  let n=0; const t=setInterval(()=>{
+    $("result").textContent=dispName(wpick(pool));
+    if(++n>=10){ clearInterval(t); show(wpick(pool)); $("pickBtn").disabled=$("rerollBtn").disabled=false; picking=false; }
   },85);
 }
-
 function shortlist(){
-  const pool = getPool().slice();
-  const out = [];
-  while(out.length<3 && pool.length){
-    const f = weightedPick(pool);
-    out.push(f);
-    pool.splice(pool.indexOf(f),1);
-  }
-
-  const ul = $("shortlist");
-  ul.replaceChildren();
-
-  if(!out.length){
-    const li = document.createElement("li");
-    li.className = "empty";
-    li.textContent = "搵唔到合適嘅，試下放寬條件。";
-    ul.appendChild(li);
-    return;
-  }
-
+  const pool=getPool().slice(), out=[];
+  while(out.length<3&&pool.length){ const f=wpick(pool); out.push(f); pool.splice(pool.indexOf(f),1); }
+  const ul=$("shortlist"); ul.replaceChildren();
+  if(!out.length){ const li=document.createElement("li"); li.textContent="搵唔到合適嘅，試下放寬條件。"; ul.appendChild(li); return; }
   out.forEach(f=>{
-    const li = document.createElement("li");
-
-    const name = document.createElement("span");
-    name.className = "food-name";
-    name.textContent = dispName(f);
-
-    const info = document.createElement("span");
-    info.className = "muted";
-    const rt = ratingText(f);
-    info.textContent =
-      `${f.cat}｜${priceText(f)}｜${f.dist!=null?f.dist.toFixed(1)+" 公里｜":""}${rt?rt+"｜":""}${getStatus(f).text}`;
-
-    li.append(name,info,makeBtn("就食呢個","",()=>{
-      ul.replaceChildren();
-      showResult(f);
-    }));
+    const li=document.createElement("li"), a=document.createElement("span"), b=document.createElement("span");
+    a.className="name"; a.textContent=dispName(f); b.className="muted";
+    b.textContent=`${f.cat}｜${priceText(f)}｜${f.dist!=null?f.dist.toFixed(1)+" 公里｜":""}${ratingText(f)?ratingText(f)+"｜":""}${getStatus(f).text}`;
+    li.append(a,b,btn("就食呢個","",()=>{ ul.replaceChildren(); show(f); }));
     ul.appendChild(li);
   });
 }
-
-/* ================= 渲染 ================= */
-function makeChip(text,g){
-  const b = document.createElement("button");
-  b.className = "chip" + (guideFilter===g ? " on" : "");
-  b.textContent = text;
-  b.onclick = ()=>{ guideFilter = g; shown = PAGE; renderDB(); };
-  return b;
+function pickType(){
+  const t=TYPES[Math.floor(Math.random()*TYPES.length)];
+  const lat=center?center.lat:22.342, lon=center?center.lon:114.195;
+  $("result").textContent=t;
+  $("info").innerHTML=`未有餐廳資料都得：撳下面按鈕，Google Maps 會喺「${esc(center?center.name:"黃大仙")}」附近搵「${esc(t)}」。`;
+  $("mapLink").href=`https://www.google.com/maps/search/${encodeURIComponent(t)}/@${lat},${lon},15z`;
+  $("orLink").classList.add("hidden"); $("links").classList.remove("hidden");
 }
 
-function renderGuide(){
-  const items = nearbyItems();
-  const counts = {};
-  items.forEach(f=>{ counts[f.grp] = (counts[f.grp]||0)+1; });
-  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+/* ---------- 畫面 ---------- */
+function chip(text,g){ const b=document.createElement("button"); b.className="chip"+(guideFilter===g?" on":""); b.textContent=text; b.onclick=()=>{ guideFilter=g; shown=PAGE; renderAll(); }; return b; }
+function renderAll(){
+  const counts={}; items.forEach(f=>{ counts[f.grp]=(counts[f.grp]||0)+1; });
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  $("guide").textContent = !center ? "撳「搜尋」開始：App 會由你揀嘅中心點同範圍搵餐廳。" :
+    !items.length ? "呢個範圍搵唔到餐廳，試下擴大範圍或轉地點。" :
+    `${center.name} ${rText(effRadius)}內共 ${items.length} 間，最多：${sorted.slice(0,3).map(([g,n])=>g+" "+n).join("、")}。撳類別可只抽嗰類。`;
+  const cb=$("chips"); cb.replaceChildren();
+  if(items.length){ cb.appendChild(chip(`全部 ${items.length}`,null)); sorted.slice(0,14).forEach(([g,n])=>cb.appendChild(chip(`${g} ${n}`,g))); }
 
-  if(!center){
-    $("guideIntro").textContent = "撳「搜尋」開始，App 會由你揀嘅中心點同範圍內搵可以食嘅地方。";
-  }else if(!items.length){
-    $("guideIntro").textContent = "呢個範圍搵唔到餐飲場所，試下擴大範圍或轉另一個地點。";
-  }else{
-    const top = sorted.slice(0,3).map(([g,n])=>`${g} ${n} 間`).join("、");
-    $("guideIntro").textContent =
-      `${center.name} ${rText(effRadius)}內共 ${items.length} 間，最多係：${top}。撳類別可以只睇或只抽嗰類。`;
-  }
-
-  const box = $("chips");
-  box.replaceChildren();
-  if(!items.length) return;
-  box.appendChild(makeChip(`全部 ${items.length}`,null));
-  sorted.slice(0,14).forEach(([g,n])=>box.appendChild(makeChip(`${g} ${n}`,g)));
-}
-
-function renderDB(){
-  const ul = $("dbList");
-  ul.replaceChildren();
-
-  const q = $("search").value.trim().toLowerCase();
-  const sortMode = $("nearSort").value;
-  const items = nearbyItems()
-    .filter(f=>!guideFilter || f.grp===guideFilter)
-    .filter(f=>!q || allNames(f).includes(q))
-    .sort((a,b)=>{
-      if(sortMode==="rating") return (ratingScore(b) ?? -1)-(ratingScore(a) ?? -1);
-      if(sortMode==="name") return dispName(a).localeCompare(dispName(b),"zh-HK");
-      return (a.dist??99)-(b.dist??99);
-    });
-
-  if(!items.length){
-    const li = document.createElement("li");
-    li.className = "empty";
-    li.textContent = center ? "暫時未有資料。" : "未搜尋。";
-    ul.appendChild(li);
-  }
-
-  items.slice(0,shown).forEach(r=>{
-    const li = document.createElement("li");
-
-    const name = document.createElement("span");
-    name.className = "food-name";
-    name.textContent = (r.fav?"★ ":"") + dispName(r);
-
-    const info = document.createElement("span");
-    info.className = "muted";
-    const alt = altName(r);
-    const rt = ratingText(r);
-    info.textContent =
-      `${alt?alt+"｜":""}${r.cat}｜${priceText(r)}｜${r.dist!=null?r.dist.toFixed(1)+" 公里｜":""}${rt?rt+"｜":""}${getStatus(r).text}`;
-
-    li.append(
-      name,info,
-      makeBtn(r.fav?"取消收藏":"收藏","",()=>{
-        r.fav = !r.fav;
-        saveRStat();
-        renderDB();
-      })
-    );
+  const q=$("search").value.trim().toLowerCase(), sm=$("sortBy").value;
+  const list=items.filter(f=>!guideFilter||f.grp===guideFilter).filter(f=>!q||[f.n,f.nz,f.ne].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=> sm==="rating"?(ratingScore(b)??-1)-(ratingScore(a)??-1) : sm==="name"?dispName(a).localeCompare(dispName(b),"zh-HK") : (a.dist??99)-(b.dist??99));
+  const ul=$("dbList"); ul.replaceChildren();
+  if(!list.length){ const li=document.createElement("li"); li.className="muted"; li.textContent=center?"暫時未有資料。":"未搜尋。"; ul.appendChild(li); }
+  list.slice(0,shown).forEach(r=>{
+    const li=document.createElement("li"), a=document.createElement("span"), b=document.createElement("span");
+    a.className="name"; a.textContent=(r.fav?"★ ":"")+dispName(r); b.className="muted";
+    const alt=altName(r), rt=ratingText(r);
+    b.textContent=`${alt?alt+"｜":""}${r.cat}｜${priceText(r)}｜${r.dist!=null?r.dist.toFixed(1)+" 公里｜":""}${rt?rt+"｜":""}${getStatus(r).text}`;
+    li.append(a,b,btn(r.fav?"取消收藏":"收藏","",()=>{ r.fav=!r.fav; saveStat(); renderAll(); }));
     ul.appendChild(li);
   });
+  $("moreBtn").classList.toggle("hidden",list.length<=shown);
+  $("moreBtn").textContent=`顯示更多（仲有 ${Math.max(0,list.length-shown)} 間）`;
 
-  $("moreBtn").classList.toggle("hidden",items.length<=shown);
-  $("moreBtn").textContent = `顯示更多（仲有 ${Math.max(0,items.length-shown)} 間）`;
+  const open=items.filter(f=>getStatus(f).open===true).length, hrs=items.filter(f=>f.week).length;
+  $("stats").textContent=`共 ${items.length} 間 · ${hrs} 間有營業時間 · 而家確定營業中 ${open} 間`;
 
-  renderGuide();
+  const rl=$("recentList"); rl.replaceChildren();
+  if(!recent.length){ const li=document.createElement("li"); li.className="muted"; li.textContent="暫時未有紀錄。"; rl.appendChild(li); }
+  [...recent].reverse().forEach(it=>{ const li=document.createElement("li"), a=document.createElement("span"), b=document.createElement("span"); a.className="name"; a.textContent=it.name; b.className="muted"; b.textContent=new Date(it.time).toLocaleString("zh-HK",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}); li.append(a,b); rl.appendChild(li); });
+  if(current) showInfo();
 }
 
-function renderRecent(){
-  const list = $("recentList");
-  list.replaceChildren();
-
-  if(!recent.length){
-    const li = document.createElement("li");
-    li.className = "empty";
-    li.textContent = "暫時未有最近選擇。";
-    list.appendChild(li);
-    return;
-  }
-
-  [...recent].reverse().forEach(item=>{
-    const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "food-name";
-    name.textContent = item.name;
-
-    const time = document.createElement("span");
-    time.className = "muted";
-    time.textContent = new Date(item.time).toLocaleString("zh-HK",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
-
-    li.append(name,time);
-    list.appendChild(li);
-  });
+/* ---------- 初始化 ---------- */
+function applySettings(){
+  document.documentElement.dataset.theme=settings.theme;
+  $("themeBtn").textContent=settings.theme==="dark"?"☀️ 淺色模式":"🌙 深色模式";
+  $("randomMode").value=settings.randomMode; $("nameLang").value=settings.nameLang||"zh";
+  $("place").value=settings.place||"黃大仙"; $("radius").value=String(settings.radius||5000);
 }
+$("searchBtn").onclick=search; $("gpsBtn").onclick=useGPS; $("diagBtn").onclick=runDiag;
+$("place").addEventListener("keydown",e=>{ if(e.key==="Enter") search(); });
+$("pickBtn").onclick=pick; $("rerollBtn").onclick=pick; $("shortBtn").onclick=shortlist; $("typeBtn").onclick=pickType;
+$("search").addEventListener("input",()=>{ shown=PAGE; renderAll(); }); $("sortBy").addEventListener("change",renderAll);
+$("moreBtn").onclick=()=>{ shown+=PAGE; renderAll(); };
+$("meal").addEventListener("change",()=>{ mealTouched=true; });
+$("clearBtn").onclick=()=>{ recent=[]; save(); renderAll(); };
+$("themeBtn").onclick=()=>{ settings.theme=settings.theme==="dark"?"light":"dark"; save(); applySettings(); };
+$("randomMode").addEventListener("change",()=>{ settings.randomMode=$("randomMode").value; save(); });
+$("nameLang").addEventListener("change",()=>{ settings.nameLang=$("nameLang").value; save(); if(current) $("result").textContent=dispName(current); renderAll(); });
+setInterval(()=>{ memo={t:0,v:null}; if(center) renderAll(); },60000);
 
-function renderStats(){
-  const items = nearbyItems();
-  const withHours = items.filter(f=>f.week).length;
-  const open = items.filter(f=>getStatus(f).open===true).length;
-  $("stats").textContent =
-    `範圍內 ${items.length} 間 · ${withHours} 間有營業時間 · 當地而家確定營業中 ${open} 間`;
-}
-
-/* ================= 紀錄管理 ================= */
-function clearRecent(){
-  recent = [];
-  save();
-  renderRecent();
-}
-
-function resetAll(){
-  if(confirm("確定重設？所有收藏、食過次數同最近紀錄會被清除。")){
-    recent = [];
-    [...CURATED,...liveItems].forEach(r=>{r.fav=false;r.eatenCount=0;r.lastEaten=null;});
-    Object.keys(rstat).forEach(k=>delete rstat[k]);
-    localStorage.setItem(STORE.rstat,"{}");
-    save();
-    renderRecent();
-    renderDB();
-    $("result").textContent = "?";
-    $("info").textContent = "";
-    $("links").classList.add("hidden");
-  }
-}
-
-function exportData(){
-  saveRStat();
-  const data = {version:10,exportedAt:new Date().toISOString(),settings,recent,rstat};
-  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "今日食咩好備份.json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function importData(event){
-  const file = event.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    try{
-      const data = JSON.parse(reader.result);
-      if(!data || typeof data!=="object") throw new Error("格式錯誤");
-      if(Array.isArray(data.recent)) recent = data.recent;
-      if(data.settings) settings = Object.assign(settings,data.settings);
-      if(data.rstat && typeof data.rstat==="object"){
-        Object.assign(rstat,data.rstat);
-        localStorage.setItem(STORE.rstat,JSON.stringify(rstat));
-        [...CURATED,...liveItems].forEach(applyStat);
-      }
-      save();
-      applySettings();
-      renderRecent();
-      renderDB();
-    }catch(e){
-      alert("匯入失敗：檔案格式不正確。");
-    }
-    event.target.value = "";
-  };
-  reader.readAsText(file);
-}
-
-/* ================= 事件與初始化 ================= */
-$("searchBtn").onclick = searchNearby;
-$("gpsBtn").onclick = useGPS;
-$("place").addEventListener("keydown",e=>{ if(e.key==="Enter") searchNearby(); });
-$("nearSort").addEventListener("change",renderDB);
-$("search").addEventListener("input",()=>{ shown = PAGE; renderDB(); });
-$("moreBtn").onclick = ()=>{ shown += PAGE; renderDB(); };
-$("meal").addEventListener("change",()=>{ mealTouched = true; });
-
-$("pickBtn").onclick = animatePick;
-$("rerollBtn").onclick = animatePick;
-$("shortBtn").onclick = shortlist;
-$("clearRecentBtn").onclick = clearRecent;
-$("resetBtn").onclick = resetAll;
-$("exportBtn").onclick = exportData;
-$("importFile").onchange = importData;
-
-$("themeBtn").onclick = ()=>{
-  settings.theme = settings.theme==="dark" ? "light" : "dark";
-  save();
-  applySettings();
-};
-
-["randomMode","nameLang","avoidCount","favoriteWeight","afterPick"].forEach(id=>{
-  $(id).addEventListener("change",()=>{
-    settings.randomMode = $("randomMode").value;
-    settings.nameLang = $("nameLang").value;
-    settings.avoidCount = Math.min(20,Math.max(0,Number($("avoidCount").value)||0));
-    settings.favoriteWeight = Math.min(10,Math.max(1,Number($("favoriteWeight").value)||1));
-    settings.afterPick = $("afterPick").value;
-    save();
-    if(id==="nameLang"){
-      renderDB();
-      if(currentFood){ $("result").textContent = dispName(currentFood); refreshResultInfo(); }
-    }
-  });
-});
-
-setInterval(()=>{ if(center){ resetNowMemo(); renderDB(); renderStats(); } },60000);
-
-fillQuick();
-applySettings();
-$("meal").value = mealNow();
-renderRecent();
-renderDB();
-searchNearby();
+fillQuick(); applySettings(); renderAll(); search();
 </script>
 </body>
 </html>
