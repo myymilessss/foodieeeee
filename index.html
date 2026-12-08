@@ -7,128 +7,59 @@
 
 <style>
   :root{
-    --bg:#f4f1ea;
-    --card:#fffaf2;
-    --text:#333;
-    --muted:#777;
-    --border:#e5ded2;
-    --primary:#f28c1b;
-    --primary-dark:#d97408;
-    --danger:#d9534f;
-    --secondary:#777;
+    --bg:#f4f1ea;--card:#fffaf2;--text:#333;--muted:#777;--border:#e5ded2;
+    --primary:#f28c1b;--danger:#d9534f;--secondary:#777;
     --shadow:0 4px 14px rgba(0,0,0,.08);
   }
-
   html[data-theme="dark"]{
-    --bg:#15171b;
-    --card:#1f2329;
-    --text:#e8e6e1;
-    --muted:#a5a29b;
-    --border:#343a42;
-    --primary:#ff9d33;
-    --primary-dark:#e0831a;
-    --secondary:#6b7280;
-    --shadow:0 4px 18px rgba(0,0,0,.35);
+    --bg:#15171b;--card:#1f2329;--text:#e8e6e1;--muted:#a5a29b;--border:#343a42;
+    --primary:#ff9d33;--secondary:#6b7280;--shadow:0 4px 18px rgba(0,0,0,.35);
   }
-
   *{box-sizing:border-box}
   body{
     font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    max-width:680px;
-    margin:18px auto;
-    padding:0 14px 40px;
-    text-align:center;
+    background:var(--bg);color:var(--text);
+    max-width:680px;margin:18px auto;padding:0 14px 40px;text-align:center;
     transition:background .2s,color .2s;
   }
   h1{margin:8px 0 14px;font-size:1.7em}
   h3{margin:4px 0 10px}
-
-  .topbar{
-    display:flex;
-    justify-content:center;
-    gap:8px;
-    margin-bottom:10px;
-    flex-wrap:wrap;
-  }
-
+  .topbar{display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
   .panel{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:14px;
-    margin:12px 0;
-    box-shadow:var(--shadow);
-    text-align:left;
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:14px;margin:12px 0;box-shadow:var(--shadow);text-align:left;
   }
   .center{text-align:center}
-
-  .row{
-    margin:8px 0;
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    align-items:center;
-    justify-content:center;
-  }
+  .row{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
   label{font-size:.95em;display:flex;align-items:center;gap:6px}
-
   select,input{
-    padding:9px 10px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:var(--bg);
-    color:var(--text);
-    max-width:100%;
-    font-size:.95em;
+    padding:9px 10px;border:1px solid var(--border);border-radius:9px;
+    background:var(--bg);color:var(--text);max-width:100%;font-size:.95em;
   }
   input[type="checkbox"]{transform:scale(1.15);accent-color:var(--primary)}
-
   button,.button{
-    padding:10px 16px;
-    font-size:1em;
-    border:0;
-    border-radius:10px;
-    background:var(--primary);
-    color:#fff;
-    cursor:pointer;
-    text-decoration:none;
-    display:inline-block;
-    transition:opacity .15s,transform .1s;
+    padding:10px 16px;font-size:1em;border:0;border-radius:10px;
+    background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;
+    display:inline-block;transition:opacity .15s,transform .1s;
   }
   button:hover,.button:hover{opacity:.88}
   button:active{transform:scale(.98)}
   button:disabled{opacity:.5;cursor:not-allowed}
-
-  button.secondary{background:var(--secondary)}
+  button.secondary,.button.secondary{background:var(--secondary)}
   button.danger{background:var(--danger)}
   button.small{padding:5px 9px;font-size:.78em;margin-left:5px}
   button.big{font-size:1.15em;padding:13px 24px}
-
   #result{
-    font-size:2.1em;
-    font-weight:800;
-    margin:16px 0 6px;
-    min-height:1.4em;
-    text-align:center;
-    word-break:break-word;
+    font-size:2.1em;font-weight:800;margin:16px 0 6px;min-height:1.4em;
+    text-align:center;word-break:break-word;
   }
-  #info{color:var(--muted);min-height:1.5em;text-align:center}
-
+  #info{color:var(--muted);min-height:1.5em;text-align:center;line-height:1.7}
   .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .links a{font-size:.9em}
-
   ul{list-style:none;padding:0;margin:6px 0}
   li{
-    margin:7px 0;
-    padding:10px;
-    border-bottom:1px solid var(--border);
-    line-height:1.55;
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    align-items:center;
+    margin:7px 0;padding:10px;border-bottom:1px solid var(--border);
+    line-height:1.55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
   }
   .food-name{font-weight:700}
   .muted{color:var(--muted);font-size:.88em}
@@ -136,40 +67,12 @@
   .stats{color:var(--muted);font-size:.92em;margin:8px 0;text-align:center}
   .empty{color:var(--muted);text-align:center;padding:12px}
   .hidden{display:none}
-
-  .toolbar{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    align-items:center;
-    margin-bottom:8px;
-  }
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
   .toolbar input,.toolbar select{flex:1;min-width:130px}
-
-  .settings-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:10px;
-  }
-  .setting{
-    background:var(--bg);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:9px;
-  }
+  .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+  .setting{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px}
   .setting label{display:block;margin-bottom:5px;font-size:.86em;color:var(--muted)}
-
-  .badge{
-    display:inline-block;
-    background:var(--bg);
-    border:1px solid var(--border);
-    color:var(--muted);
-    border-radius:999px;
-    padding:2px 8px;
-    font-size:.78em;
-    margin-left:5px;
-  }
-
+  .note{font-size:.82em;color:var(--muted);text-align:center;margin-top:6px}
   @media(max-width:520px){
     body{margin:8px auto}
     .add-row input,.add-row select{width:calc(50% - 8px)!important}
@@ -198,7 +101,6 @@
           <option>宵夜</option>
         </select>
       </label>
-
       <label>心情
         <select id="mood">
           <option value="all">隨便</option>
@@ -214,7 +116,6 @@
       <label>預算上限 $
         <input id="budget" type="number" min="1" value="150" style="width:85px">
       </label>
-
       <label>地區
         <input id="area" value="黃大仙" style="width:110px">
       </label>
@@ -230,9 +131,19 @@
           <option value="3">大辣</option>
         </select>
       </label>
-
       <label><input type="checkbox" id="vegetarian">只要素食</label>
       <label><input type="checkbox" id="favoritesOnly">只抽收藏</label>
+    </div>
+
+    <div class="row">
+      <label>資料來源
+        <select id="source">
+          <option value="all">地區餐廳＋我嘅餐單</option>
+          <option value="db">只用地區餐廳</option>
+          <option value="custom">只用我嘅餐單</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="openOnly">只抽營業中</label>
     </div>
 
     <div class="settings-grid">
@@ -245,17 +156,14 @@
           <option value="fresh">偏向少食過</option>
         </select>
       </div>
-
       <div class="setting">
-        <label>避開最近食過數量</label>
+        <label>避開最近食過數量（0-20）</label>
         <input id="avoidCount" type="number" min="0" max="20" value="5" style="width:100%">
       </div>
-
       <div class="setting">
         <label>收藏加權</label>
         <input id="favoriteWeight" type="number" min="1" max="10" value="2" style="width:100%">
       </div>
-
       <div class="setting">
         <label>抽完後</label>
         <select id="afterPick" style="width:100%">
@@ -267,7 +175,7 @@
 
     <div class="row">
       <label><input type="checkbox" id="avoid" checked>避開最近食過嘅</label>
-      <label><input type="checkbox" id="noRepeat">今次抽選唔重複</label>
+      <label><input type="checkbox" id="noRepeat" checked>今次抽選唔重複</label>
     </div>
 
     <div class="row">
@@ -282,6 +190,12 @@
       <a id="mapLink" class="button" target="_blank" rel="noopener">📍 Google Maps</a>
       <a id="openriceLink" class="button secondary" target="_blank" rel="noopener">🍜 OpenRice</a>
     </div>
+    <div class="note">營業狀態按營業時間計算，假期或臨時休息請出發前再確認。</div>
+  </section>
+
+  <section class="panel">
+    <h3>🏪 地區餐廳（<span id="dbArea"></span>）</h3>
+    <ul id="dbList"></ul>
   </section>
 
   <section class="panel">
@@ -349,13 +263,125 @@
   </section>
 
 <script>
+const $ = id => document.getElementById(id);
+const DAYS = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+const STORE = {foods:"foods4",recent:"recent4",settings:"settings4",rstat:"rstat4"};
+
+/* ========== 地區餐廳資料庫 ========== */
+const NEAR = {
+  "黃大仙":["新蒲崗","鑽石山","啟德","九龍城"],
+  "新蒲崗":["黃大仙","鑽石山","九龍城","啟德"],
+  "鑽石山":["黃大仙","新蒲崗","啟德"],
+  "九龍城":["啟德","土瓜灣","新蒲崗","黃大仙"],
+  "啟德":["九龍城","新蒲崗","九龍灣","黃大仙"],
+  "旺角":["深水埗","太子"]
+};
+
+function R(id,n,d,a,cat,m,p,v,s,hrs,ex){
+  return {id:"r_"+id,n,d,a,cat,m,p,v,s,hrs,ex:ex||{},fav:false,eatenCount:0,lastEaten:null};
+}
+
+const RESTAURANTS = [
+  R(1,"肥仔銘茶餐廳","新蒲崗","新蒲崗錦榮街9號地舖","港式茶餐廳","快",57,false,0,"06:45-15:00",{0:"x"}),
+  R(2,"壽司郎","黃大仙","黃大仙龍翔道110號豪苑3G/F 5號舖","迴轉壽司","豐富",125,false,0,"10:30-21:45",{5:"10:30-22:00",6:"10:30-22:00"}),
+  R(3,"炙・宴（荷里活廣場）","鑽石山","鑽石山龍蟠街荷里活廣場1樓131-133號舖","日式炙燒丼","豐富",125,false,0,"11:30-22:00"),
+  R(4,"新泰東南亞餐廳","啟德","啟德雙子匯1期12 Concorde Rd 1404-1405室","泰國／東南亞","豐富",150,false,2,"11:30-22:30",{5:"11:30-23:00",6:"11:30-23:00",0:"11:30-23:00"}),
+  R(5,"餓虎藏龍","啟德","啟德體育園運動健康中心4樓","Fusion／酒吧","豐富",220,false,1,"12:00-22:00",{5:"12:00-23:00",6:"12:00-23:00"}),
+  R(6,"小方糖甜品","九龍城","九龍城龍崗道23號地下","糖水甜品","平嘢",50,true,0,"14:00-02:00"),
+  R(7,"瀛鍋","九龍城","九龍城福佬村道82-84號福成閣地下","火鍋","豐富",500,false,2,"16:00-02:00"),
+  R(8,"The Salted Pig","九龍灣","九龍灣宏照道38號MegaBox 11樓12室","西餐","豐富",220,false,0,"11:30-21:30"),
+  R(9,"1986地道越南餐廳","土瓜灣","土瓜灣北帝街60號60A舖","越南菜","健康",125,false,1,"10:30-22:00"),
+  R(10,"金翠餐廳","旺角","旺角彌敦道749號","港式扒房／茶餐廳","豐富",120,false,0,"06:30-22:00"),
+  R(11,"阿來泰式（Aroy Khao Man Gai）","旺角","旺角通菜街97號","泰國菜","豐富",120,false,2,"12:00-23:00",{0:"12:00-22:30"}),
+  R(12,"一鍋堂（瓊華店）","旺角","旺角彌敦道628號瓊華中心6樓","火鍋","豐富",270,false,1,"11:30-01:00",{5:"11:00-01:00",6:"11:00-01:00",0:"11:00-01:00"}),
+  R(13,"旺角甜到漏","旺角","旺角煙廠街31號A鋪","糖水甜品","平嘢",40,true,0,"15:00-24:00"),
+  R(14,"鮨優","旺角","旺角登打士街43P-43S號鴻輝大廈","日本壽司／丼","豐富",200,false,0,"12:30-22:30"),
+  R(15,"湊湊火鍋・茶憩（家樂坊）","旺角","旺角家樂坊地庫B03號舖","台式火鍋","豐富",250,false,1,"12:00-24:00",{6:"12:00-01:00"}),
+  R(16,"紅牛鮮牛海鮮火鍋","旺角","旺角登打士街43H號登打士廣場3樓","牛肉火鍋","豐富",325,false,1,"12:00-03:00"),
+  R(17,"一碗糖水","深水埗","深水埗界限街31號恆順大樓C舖","糖水甜品","平嘢",40,true,0,"16:00-24:00",{3:"19:00-24:00"}),
+  R(18,"元気寿司（紅磡）","紅磡","紅磡德康街6號G36舖","迴轉壽司","快",175,false,0,"11:30-22:30",{6:"11:00-22:30",0:"11:00-22:30"})
+];
+
+const rstat = JSON.parse(localStorage.getItem(STORE.rstat) || "{}");
+RESTAURANTS.forEach(r=>{
+  const s = rstat[r.id];
+  if(s){ r.fav=!!s.fav; r.eatenCount=s.c||0; r.lastEaten=s.last||null; }
+});
+function saveRStat(){
+  const o = {};
+  RESTAURANTS.forEach(r=>{
+    if(r.fav||r.eatenCount) o[r.id]={fav:r.fav,c:r.eatenCount,last:r.lastEaten};
+  });
+  localStorage.setItem(STORE.rstat,JSON.stringify(o));
+}
+
+/* ========== 營業時間計算 ========== */
+function fmt(min){
+  const x = min % 1440;
+  return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+}
+function parseH(s){
+  if(!s || s==="x") return null;
+  const [a,b] = s.split("-").map(t=>{
+    const [h,m] = t.split(":").map(Number);
+    return h*60+m;
+  });
+  return [a, b<=a ? b+1440 : b];
+}
+function hoursFor(r,day){
+  return parseH(r.ex[day]!==undefined ? r.ex[day] : r.hrs);
+}
+function getStatus(r,now=new Date()){
+  const day = now.getDay();
+  const m = now.getHours()*60 + now.getMinutes();
+  const t = hoursFor(r,day);
+  const y = hoursFor(r,(day+6)%7);
+
+  if(y && y[1]>1440 && m < y[1]-1440)
+    return {open:true,text:`🟢 營業中・至 ${fmt(y[1])}`};
+  if(t && m>=t[0] && m<t[1])
+    return {open:true,text:`🟢 營業中・至 ${fmt(t[1])}`};
+  if(t && m<t[0])
+    return {open:false,text:`🔴 休息中・今日 ${fmt(t[0])} 開`};
+
+  for(let i=1;i<=7;i++){
+    const n = hoursFor(r,(day+i)%7);
+    if(n) return {open:false,text:`🔴 休息中・${i===1?"聽日":DAYS[(day+i)%7]} ${fmt(n[0])} 開`};
+  }
+  return {open:false,text:"🔴 休息中"};
+}
+
+const MEAL_WIN = {早餐:[360,630],午餐:[660,900],晚餐:[1050,1260],宵夜:[1260,1680]};
+function restaurantMeals(r){
+  return Object.keys(MEAL_WIN).filter(k=>{
+    const [c,d] = MEAL_WIN[k];
+    return [0,1,2,3,4,5,6].some(day=>{
+      const h = hoursFor(r,day);
+      return h && h[0]<d && c<h[1];
+    });
+  });
+}
+function matchMeal(f,meal){
+  if(meal==="all") return true;
+  return f.hrs ? restaurantMeals(f).includes(meal) : f.t===meal;
+}
+function inArea(r,area){
+  if(!area) return true;
+  return r.d===area || r.d.includes(area) || area.includes(r.d) || (NEAR[area]||[]).includes(r.d);
+}
+function areaRestaurants(){
+  const area = $("area").value.trim();
+  const list = RESTAURANTS.filter(r=>inArea(r,area));
+  return list.length ? {list,fallback:false} : {list:RESTAURANTS,fallback:true};
+}
+
+/* ========== 自訂餐單 ========== */
 const DEFAULT_FOODS = [
   {n:"茶餐廳餐蛋麵",t:"早餐",m:"快",p:42,v:false,s:0},
   {n:"菠蘿油＋奶茶",t:"早餐",m:"快",p:35,v:false,s:0},
   {n:"腸粉",t:"早餐",m:"平嘢",p:25,v:true,s:0},
   {n:"白粥＋油條",t:"早餐",m:"平嘢",p:28,v:true,s:0},
   {n:"燕麥＋生果",t:"早餐",m:"健康",p:30,v:true,s:0},
-
   {n:"燒味飯",t:"午餐",m:"快",p:55,v:false,s:0},
   {n:"兩餸飯",t:"午餐",m:"平嘢",p:45,v:false,s:0},
   {n:"車仔麵",t:"午餐",m:"平嘢",p:45,v:false,s:1},
@@ -364,7 +390,6 @@ const DEFAULT_FOODS = [
   {n:"沙律輕食",t:"午餐",m:"健康",p:80,v:true,s:0},
   {n:"印度薄餅",t:"午餐",m:"平嘢",p:55,v:false,s:2},
   {n:"韓式石鍋拌飯",t:"午餐",m:"健康",p:85,v:false,s:1},
-
   {n:"火鍋",t:"晚餐",m:"豐富",p:200,v:false,s:2},
   {n:"壽司",t:"晚餐",m:"豐富",p:150,v:false,s:0},
   {n:"小菜＋白飯",t:"晚餐",m:"健康",p:90,v:true,s:0},
@@ -374,7 +399,6 @@ const DEFAULT_FOODS = [
   {n:"泰式炒河",t:"晚餐",m:"豐富",p:85,v:false,s:2},
   {n:"韓燒",t:"晚餐",m:"豐富",p:180,v:false,s:2},
   {n:"蒸氣火鍋",t:"晚餐",m:"豐富",p:180,v:false,s:1},
-
   {n:"燒烤",t:"宵夜",m:"豐富",p:120,v:false,s:2},
   {n:"糖水",t:"宵夜",m:"平嘢",p:35,v:true,s:0},
   {n:"車仔麵",t:"宵夜",m:"平嘢",p:45,v:false,s:2},
@@ -383,11 +407,9 @@ const DEFAULT_FOODS = [
   {n:"台式滷味",t:"宵夜",m:"平嘢",p:55,v:false,s:1}
 ];
 
-const $ = id => document.getElementById(id);
-const STORE = {foods:"foods4",recent:"recent4",settings:"settings4"};
-
 function uid(){
-  return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2);
+  return (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : Date.now().toString(36)+Math.random().toString(36).slice(2);
 }
 
 function normalizeFood(f){
@@ -404,28 +426,32 @@ function normalizeFood(f){
     lastEaten:f.lastEaten||null
   };
 }
+function defaultFoods(){ return DEFAULT_FOODS.map(normalizeFood); }
 
-function defaultFoods(){
-  return DEFAULT_FOODS.map(normalizeFood);
+function readJSON(key,fallback){
+  try{ return JSON.parse(localStorage.getItem(key)||"null") ?? fallback; }
+  catch(e){ return fallback; }
 }
 
-let foods = JSON.parse(localStorage.getItem(STORE.foods)||"null");
-if(!Array.isArray(foods)) foods = defaultFoods();
-foods = foods.map(normalizeFood).filter(f=>f.n);
+let foods = readJSON(STORE.foods,null);
+if(!Array.isArray(foods)){
+  foods = readJSON("foods3",null) || readJSON("foods2",null) || defaultFoods();
+}
+foods = (Array.isArray(foods)?foods:defaultFoods()).map(normalizeFood).filter(f=>f.n);
 
-let recent = JSON.parse(localStorage.getItem(STORE.recent)||"[]");
-if(!Array.isArray(recent)) recent=[];
+let recent = readJSON(STORE.recent,null);
+if(!Array.isArray(recent)) recent = readJSON("recent3",[]);
+if(!Array.isArray(recent)) recent = [];
+recent = recent.map(item=>{
+  if(item && typeof item==="object" && item.id) return item;
+  const found = foods.find(f=>f.n===item);
+  return found ? {id:found.id,name:found.n,time:Date.now()} : null;
+}).filter(Boolean);
 
-let settings = JSON.parse(localStorage.getItem(STORE.settings)||"null")||{};
-settings = Object.assign({
-  theme:"light",
-  randomMode:"balanced",
-  avoidCount:5,
-  favoriteWeight:2,
-  afterPick:"record"
-},settings);
+let settings = Object.assign({
+  theme:"light",randomMode:"balanced",avoidCount:5,favoriteWeight:2,afterPick:"record"
+}, readJSON(STORE.settings,{}) || {});
 
-let lastPool = [];
 let lastPickedId = null;
 
 function save(){
@@ -444,221 +470,214 @@ function applySettings(){
 }
 
 function defaultMeal(){
-  const h=new Date().getHours();
-  return h<10?"早餐":h<15?"午餐":h<21?"晚餐":"宵夜";
+  const h = new Date().getHours();
+  return h<10 ? "早餐" : h<15 ? "午餐" : h<21 ? "晚餐" : "宵夜";
 }
-
-function spicyText(level){
-  return ["不辣","微辣","中辣","大辣"][level]||"不辣";
-}
-
+function spicyText(level){ return ["不辣","微辣","中辣","大辣"][level] || "不辣"; }
 function daysSince(ts){
   if(!ts) return 999;
   return Math.max(0,Math.floor((Date.now()-ts)/86400000));
 }
 
-function getPool(){
-  const meal=$("meal").value;
-  const mood=$("mood").value;
-  const budget=Number($("budget").value);
-  const maxSpicy=$("spicy").value;
-  const vegetarian=$("vegetarian").checked;
-  const favoritesOnly=$("favoritesOnly").checked;
+/* ========== 抽選邏輯 ========== */
+function allItems(){
+  const src = $("source").value;
+  const db = areaRestaurants().list;
+  return src==="custom" ? foods : src==="db" ? db : [...db,...foods];
+}
 
-  if(!Number.isFinite(budget)||budget<1){
+function getPool(){
+  const meal = $("meal").value;
+  const mood = $("mood").value;
+  const budget = Number($("budget").value);
+  const maxSpicy = $("spicy").value;
+  const vegetarian = $("vegetarian").checked;
+  const favoritesOnly = $("favoritesOnly").checked;
+  const openOnly = $("openOnly").checked;
+
+  if(!Number.isFinite(budget) || budget<1){
     alert("請輸入有效預算，例如 100。");
     $("budget").focus();
     return [];
   }
 
-  let pool=foods.filter(f=>
-    (meal==="all"||f.t===meal)&&
-    (mood==="all"||f.m===mood)&&
-    f.p<=budget&&
-    (!vegetarian||f.v)&&
-    (!favoritesOnly||f.fav)&&
-    (maxSpicy==="all"||f.s<=Number(maxSpicy))
+  let pool = allItems().filter(f=>
+    matchMeal(f,meal) &&
+    (mood==="all" || f.m===mood) &&
+    f.p<=budget &&
+    (!vegetarian || f.v) &&
+    (!favoritesOnly || f.fav) &&
+    (maxSpicy==="all" || f.s<=Number(maxSpicy)) &&
+    (!openOnly || !f.hrs || getStatus(f).open)
   );
 
-  const avoidN=Math.max(0,Number($("avoidCount").value)||0);
-  const recentIds=recent.slice(-avoidN).map(r=>r.id);
+  const avoidN = Math.min(20,Math.max(0,Number($("avoidCount").value)||0));
+  const recentIds = recent.slice(-avoidN).map(r=>r.id);
 
   if($("avoid").checked){
-    const fresh=pool.filter(f=>!recentIds.includes(f.id));
-    if(fresh.length) pool=fresh;
+    const fresh = pool.filter(f=>!recentIds.includes(f.id));
+    if(fresh.length) pool = fresh;
   }
-
-  if($("noRepeat").checked&&lastPickedId){
-    const noRepeat=pool.filter(f=>f.id!==lastPickedId);
-    if(noRepeat.length) pool=noRepeat;
+  if($("noRepeat").checked && lastPickedId){
+    const nr = pool.filter(f=>f.id!==lastPickedId);
+    if(nr.length) pool = nr;
   }
-
   return pool;
 }
 
 function weightedPick(pool){
-  const mode=$("randomMode").value;
-  const favWeight=Math.max(1,Number($("favoriteWeight").value)||1);
+  const mode = $("randomMode").value;
+  const favWeight = Math.max(1,Number($("favoriteWeight").value)||1);
 
-  if(mode==="pure"){
-    return pool[Math.floor(Math.random()*pool.length)];
-  }
+  if(mode==="pure") return pool[Math.floor(Math.random()*pool.length)];
 
-  const weights=pool.map(f=>{
-    let w=1;
-
-    if(mode==="favorite"&&f.fav) w*=favWeight;
-
-    if(mode==="fresh"){
-      const days=daysSince(f.lastEaten);
-      w*=Math.min(5,1+days/3);
-    }
-
+  const weights = pool.map(f=>{
+    let w = 1;
+    const days = daysSince(f.lastEaten);
+    if(mode==="favorite" && f.fav) w *= favWeight;
+    if(mode==="fresh") w *= Math.min(5,1+days/3);
     if(mode==="balanced"){
-      if(f.fav) w*=1.35;
-      const days=daysSince(f.lastEaten);
-      w*=Math.min(2.5,1+days/6);
+      if(f.fav) w *= 1.35;
+      w *= Math.min(2.5,1+days/6);
     }
-
     return w;
   });
 
-  const total=weights.reduce((a,b)=>a+b,0);
-  let roll=Math.random()*total;
-
+  const total = weights.reduce((a,b)=>a+b,0);
+  let roll = Math.random()*total;
   for(let i=0;i<pool.length;i++){
-    roll-=weights[i];
+    roll -= weights[i];
     if(roll<=0) return pool[i];
   }
   return pool[pool.length-1];
 }
 
 function buildLinks(food){
-  const area=($("area").value||"附近").trim();
-  const query=encodeURIComponent(`${food.n} ${area}`);
-
-  $("mapLink").href=`https://www.google.com/maps/search/?api=1&query=${query}`;
-  $("openriceLink").href=`https://www.openrice.com/zh/hongkong/restaurants?what=${query}`;
+  const area = ($("area").value||"附近").trim();
+  const q = encodeURIComponent(food.hrs ? `${food.n} ${food.a}` : `${food.n} ${area}`);
+  $("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  $("openriceLink").href = `https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(food.n)}`;
   $("links").classList.remove("hidden");
 }
 
-function showResult(food){
-  lastPickedId=food.id;
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
-  $("result").textContent=food.n;
-  $("info").innerHTML=
-    `${food.t} · ${food.m} · 約 $${food.p} · `+
-    `${food.v?"素食":"葷食"} · ${spicyText(food.s)}`+
-    (food.fav?` <span class="favorite">★ 收藏</span>`:"");
+function showResult(food){
+  lastPickedId = food.id;
+  $("result").textContent = food.n;
+
+  let html = `${escapeHTML(food.hrs?food.cat:food.t)} · ${escapeHTML(food.m)} · 約 $${food.p} · ${food.v?"素食":"葷食"} · ${spicyText(food.s)}`;
+  if(food.hrs){
+    html += `<br>${getStatus(food).text}<br><span class="muted">📍 ${escapeHTML(food.a)}</span>`;
+  }
+  if(food.fav) html += ` <span class="favorite">★ 收藏</span>`;
+  $("info").innerHTML = html;
 
   buildLinks(food);
 
   if($("afterPick").value==="record"){
-    food.eatenCount++;
-    food.lastEaten=Date.now();
-
+    food.eatenCount = (food.eatenCount||0)+1;
+    food.lastEaten = Date.now();
     recent.push({id:food.id,name:food.n,time:Date.now()});
-    recent=recent.slice(-20);
+    recent = recent.slice(-20);
   }
 
+  saveRStat();
   save();
   renderRecent();
   render();
+  renderDB();
 }
 
+let picking = false;
 function animatePick(){
-  const pool=getPool();
+  if(picking) return;
+  const pool = getPool();
 
   if(!pool.length){
-    $("result").textContent="搵唔到合適嘅";
-    $("info").textContent="可以放寬條件、增加預算，或者新增餐單";
+    $("result").textContent = "搵唔到合適嘅";
+    $("info").textContent = "可以放寬條件、增加預算，或者新增餐單";
     $("links").classList.add("hidden");
     return;
   }
 
-  lastPool=pool;
-
-  const btn=$("pickBtn");
-  btn.disabled=true;
+  picking = true;
+  $("pickBtn").disabled = true;
+  $("rerollBtn").disabled = true;
   $("links").classList.add("hidden");
 
-  let count=0;
-  const timer=setInterval(()=>{
-    const temp=weightedPick(pool);
-    $("result").textContent=temp.n;
+  let count = 0;
+  const timer = setInterval(()=>{
+    $("result").textContent = weightedPick(pool).n;
     count++;
-
     if(count>=10){
       clearInterval(timer);
-      const finalFood=weightedPick(pool);
-      showResult(finalFood);
-      btn.disabled=false;
+      showResult(weightedPick(pool));
+      $("pickBtn").disabled = false;
+      $("rerollBtn").disabled = false;
+      picking = false;
     }
   },85);
 }
 
+/* ========== 餐單管理 ========== */
 function addFood(){
-  const name=$("name").value.trim();
-  const price=Number($("price").value);
+  const name = $("name").value.trim();
+  const price = Number($("price").value);
 
   if(!name){
     alert("請輸入食物或餐廳名稱。");
     $("name").focus();
     return;
   }
-
-  if(!Number.isFinite(price)||price<0){
+  if(!Number.isFinite(price) || price<0){
     alert("請輸入有效價錢。");
     $("price").focus();
     return;
   }
 
   foods.push(normalizeFood({
-    n:name,
-    t:$("type").value,
-    m:$("mtag").value,
-    p:price,
-    v:$("foodVeg").checked,
-    s:Number($("foodSpicy").value)
+    n:name,t:$("type").value,m:$("mtag").value,p:price,
+    v:$("foodVeg").checked,s:Number($("foodSpicy").value)
   }));
 
-  $("name").value="";
-  $("price").value="60";
-  $("foodVeg").checked=false;
-  $("foodSpicy").value="0";
+  $("name").value = "";
+  $("price").value = "60";
+  $("foodVeg").checked = false;
+  $("foodSpicy").value = "0";
 
   save();
   render();
 }
 
 function editFood(id){
-  const food=foods.find(f=>f.id===id);
+  const food = foods.find(f=>f.id===id);
   if(!food) return;
 
-  const name=prompt("修改名稱：",food.n);
+  const name = prompt("修改名稱：",food.n);
   if(name===null) return;
-
-  const price=prompt("修改價錢：",food.p);
+  const price = prompt("修改價錢：",food.p);
   if(price===null) return;
-
-  const type=prompt("修改餐別（早餐／午餐／晚餐／宵夜）：",food.t);
+  const type = prompt("修改餐別（早餐／午餐／晚餐／宵夜）：",food.t);
   if(type===null) return;
-
-  const mood=prompt("修改心情（健康／平嘢／快／豐富）：",food.m);
+  const mood = prompt("修改心情（健康／平嘢／快／豐富）：",food.m);
   if(mood===null) return;
-
-  const spicy=prompt("修改辣度 0-3：",food.s);
+  const spicy = prompt("修改辣度 0-3：",food.s);
   if(spicy===null) return;
+  const veg = confirm("係咪素食？按「確定」＝素食，「取消」＝葷食。");
 
-  const veg=confirm("係咪素食？按「確定」＝素食，「取消」＝葷食。");
+  const validTypes = ["早餐","午餐","晚餐","宵夜"];
+  const validMoods = ["健康","平嘢","快","豐富"];
 
   Object.assign(food,normalizeFood({
     ...food,
-    n:name.trim()||food.n,
-    p:Number(price)||food.p,
-    t:type||food.t,
-    m:mood||food.m,
-    s:Number(spicy)||0,
+    n:name.trim() || food.n,
+    p:price.trim()==="" ? food.p : Number(price),
+    t:validTypes.includes(type.trim()) ? type.trim() : food.t,
+    m:validMoods.includes(mood.trim()) ? mood.trim() : food.m,
+    s:Math.min(3,Math.max(0,Number(spicy)||0)),
     v:veg
   }));
 
@@ -667,12 +686,11 @@ function editFood(id){
 }
 
 function deleteFood(id){
-  const food=foods.find(f=>f.id===id);
+  const food = foods.find(f=>f.id===id);
   if(!food) return;
-
   if(confirm(`確定刪除「${food.n}」？`)){
-    foods=foods.filter(f=>f.id!==id);
-    recent=recent.filter(r=>r.id!==id);
+    foods = foods.filter(f=>f.id!==id);
+    recent = recent.filter(r=>r.id!==id);
     save();
     render();
     renderRecent();
@@ -680,202 +698,223 @@ function deleteFood(id){
 }
 
 function toggleFavorite(id){
-  const food=foods.find(f=>f.id===id);
+  const food = foods.find(f=>f.id===id);
   if(!food) return;
-
-  food.fav=!food.fav;
+  food.fav = !food.fav;
   save();
   render();
 }
 
 function resetAll(){
-  if(confirm("確定重設為預設餐單？自訂餐單會被刪除。")){
-    foods=defaultFoods();
-    recent=[];
+  if(confirm("確定重設為預設餐單？自訂餐單、收藏同最近紀錄會被清除。")){
+    foods = defaultFoods();
+    recent = [];
+    RESTAURANTS.forEach(r=>{r.fav=false;r.eatenCount=0;r.lastEaten=null;});
+    saveRStat();
     save();
     render();
     renderRecent();
-
-    $("result").textContent="?";
-    $("info").textContent="";
+    renderDB();
+    $("result").textContent = "?";
+    $("info").textContent = "";
     $("links").classList.add("hidden");
   }
 }
 
 function clearRecent(){
-  recent=[];
+  recent = [];
   save();
   renderRecent();
 }
 
 function getVisibleFoods(){
-  const q=$("search").value.trim().toLowerCase();
-  const sort=$("sort").value;
-
-  let list=foods.filter(f=>!q||f.n.toLowerCase().includes(q));
+  const q = $("search").value.trim().toLowerCase();
+  const sort = $("sort").value;
+  const list = foods.filter(f=>!q || f.n.toLowerCase().includes(q));
 
   if(sort==="name") list.sort((a,b)=>a.n.localeCompare(b.n,"zh-HK"));
   if(sort==="priceAsc") list.sort((a,b)=>a.p-b.p);
   if(sort==="priceDesc") list.sort((a,b)=>b.p-a.p);
   if(sort==="favorite") list.sort((a,b)=>Number(b.fav)-Number(a.fav));
-
   return list;
 }
 
-function render(){
-  const list=$("list");
-  list.replaceChildren();
+/* ========== 畫面渲染 ========== */
+function makeBtn(text,cls,fn){
+  const b = document.createElement("button");
+  b.className = "small " + cls;
+  b.textContent = text;
+  b.onclick = fn;
+  return b;
+}
 
-  const visible=getVisibleFoods();
+function render(){
+  const list = $("list");
+  list.replaceChildren();
+  const visible = getVisibleFoods();
 
   if(!visible.length){
-    const li=document.createElement("li");
-    li.className="empty";
-    li.textContent="搵唔到餐單，請新增或修改搜尋條件。";
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "搵唔到餐單，請新增或修改搜尋條件。";
     list.appendChild(li);
   }
 
   visible.forEach(food=>{
-    const li=document.createElement("li");
+    const li = document.createElement("li");
 
-    const title=document.createElement("span");
-    title.className="food-name";
-    title.textContent=(food.fav?"★ ":"")+food.n;
+    const title = document.createElement("span");
+    title.className = "food-name";
+    title.textContent = (food.fav?"★ ":"") + food.n;
 
-    const detail=document.createElement("span");
-    detail.className="muted";
-    detail.textContent=
-      `[${food.t}|${food.m}|$${food.p}|${food.v?"素":"葷"}|${spicyText(food.s)}`+
-      (food.eatenCount?`|食過 ${food.eatenCount} 次]`+"]");
+    const detail = document.createElement("span");
+    detail.className = "muted";
+    detail.textContent =
+      `[${food.t}|${food.m}|$${food.p}|${food.v?"素":"葷"}|${spicyText(food.s)}` +
+      (food.eatenCount ? `|食過 ${food.eatenCount} 次` : "") + "]";
 
-    const favBtn=document.createElement("button");
-    favBtn.className="small";
-    favBtn.textContent=food.fav?"取消收藏":"收藏";
-    favBtn.onclick=()=>toggleFavorite(food.id);
-
-    const editBtn=document.createElement("button");
-    editBtn.className="small secondary";
-    editBtn.textContent="編輯";
-    editBtn.onclick=()=>editFood(food.id);
-
-    const delBtn=document.createElement("button");
-    delBtn.className="small danger";
-    delBtn.textContent="刪除";
-    delBtn.onclick=()=>deleteFood(food.id);
-
-    li.append(title,detail,favBtn,editBtn,delBtn);
+    li.append(
+      title,detail,
+      makeBtn(food.fav?"取消收藏":"收藏","",()=>toggleFavorite(food.id)),
+      makeBtn("編輯","secondary",()=>editFood(food.id)),
+      makeBtn("刪除","danger",()=>deleteFood(food.id))
+    );
     list.appendChild(li);
   });
 
   renderStats();
 }
 
+function renderDB(){
+  const {list,fallback} = areaRestaurants();
+  const area = $("area").value.trim();
+  $("dbArea").textContent = fallback ? `資料庫未有「${area}」，顯示全部` : (area || "全部");
+
+  const ul = $("dbList");
+  ul.replaceChildren();
+
+  [...list]
+    .sort((a,b)=>Number(getStatus(b).open)-Number(getStatus(a).open))
+    .forEach(r=>{
+      const li = document.createElement("li");
+
+      const name = document.createElement("span");
+      name.className = "food-name";
+      name.textContent = (r.fav?"★ ":"") + r.n;
+
+      const info = document.createElement("span");
+      info.className = "muted";
+      info.textContent = `${r.d}｜${r.cat}｜約 $${r.p}｜${getStatus(r).text}`;
+
+      li.append(name,info,makeBtn(r.fav?"取消收藏":"收藏","",()=>{
+        r.fav = !r.fav;
+        saveRStat();
+        renderDB();
+      }));
+      ul.appendChild(li);
+    });
+}
+
 function renderRecent(){
-  const list=$("recentList");
+  const list = $("recentList");
   list.replaceChildren();
 
   if(!recent.length){
-    const li=document.createElement("li");
-    li.className="empty";
-    li.textContent="暫時未有最近選擇。";
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "暫時未有最近選擇。";
     list.appendChild(li);
     return;
   }
 
   [...recent].reverse().forEach(item=>{
-    const li=document.createElement("li");
-    const time=new Date(item.time).toLocaleTimeString("zh-HK",{hour:"2-digit",minute:"2-digit"});
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "food-name";
+    name.textContent = item.name;
 
-    li.innerHTML=`<span class="food-name"></span><span class="muted"></span>`;
-    li.children[0].textContent=item.name;
-    li.children[1].textContent=time;
+    const time = document.createElement("span");
+    time.className = "muted";
+    time.textContent = new Date(item.time).toLocaleTimeString("zh-HK",{hour:"2-digit",minute:"2-digit"});
 
+    li.append(name,time);
     list.appendChild(li);
   });
 }
 
 function renderStats(){
-  const stats=$("stats");
-
-  if(!foods.length){
-    stats.textContent="暫時未有餐單";
-    return;
-  }
-
-  const total=foods.length;
-  const avg=foods.reduce((s,f)=>s+f.p,0)/total;
-  const fav=foods.filter(f=>f.fav).length;
-  const veg=foods.filter(f=>f.v).length;
-
-  stats.textContent=
-    `共有 ${total} 款 · 平均 $${avg.toFixed(0)} · `+
-    `收藏 ${fav} 款 · 素食 ${veg} 款`;
+  const total = foods.length;
+  const fav = foods.filter(f=>f.fav).length;
+  const veg = foods.filter(f=>f.v).length;
+  const avg = total ? foods.reduce((s,f)=>s+f.p,0)/total : 0;
+  $("stats").textContent =
+    `我嘅餐單 ${total} 款 · 平均 $${avg.toFixed(0)} · 收藏 ${fav} 款 · 素食 ${veg} 款 · ` +
+    `內置餐廳 ${RESTAURANTS.length} 間`;
 }
 
+/* ========== 匯出／匯入 ========== */
 function exportFoods(){
-  const data={
+  const data = {
     version:4,
     exportedAt:new Date().toISOString(),
-    settings,
-    foods,
-    recent
+    settings,foods,recent,rstat:JSON.parse(localStorage.getItem(STORE.rstat)||"{}")
   };
-
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download="今日食咩好餐單.json";
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "今日食咩好餐單.json";
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function importFoods(event){
-  const file=event.target.files[0];
+  const file = event.target.files[0];
   if(!file) return;
 
-  const reader=new FileReader();
-
-  reader.onload=()=>{
+  const reader = new FileReader();
+  reader.onload = ()=>{
     try{
-      const data=JSON.parse(reader.result);
-      const imported=Array.isArray(data)?data:data.foods;
-
+      const data = JSON.parse(reader.result);
+      const imported = Array.isArray(data) ? data : data.foods;
       if(!Array.isArray(imported)) throw new Error("格式錯誤");
 
-      const clean=imported.map(normalizeFood).filter(f=>f.n);
+      const clean = imported.map(normalizeFood).filter(f=>f.n);
       if(!clean.length) throw new Error("沒有有效餐單");
 
-      const replace=confirm(
-        `搵到 ${clean.length} 款餐單。\n\n`+
-        `按「確定」＝取代現有餐單\n`+
-        `按「取消」＝合併到現有餐單`
+      const replace = confirm(
+        `搵到 ${clean.length} 款餐單。\n\n按「確定」＝取代現有餐單\n按「取消」＝合併到現有餐單`
       );
 
       if(replace){
-        foods=clean;
+        foods = clean;
       }else{
-        const existing=new Set(foods.map(f=>f.n));
-        clean.forEach(f=>{
-          if(!existing.has(f.n)) foods.push(f);
-        });
+        const existing = new Set(foods.map(f=>f.n));
+        clean.forEach(f=>{ if(!existing.has(f.n)) foods.push(f); });
       }
 
-      if(Array.isArray(data.recent)) recent=data.recent;
-      if(data.settings) settings=Object.assign(settings,data.settings);
+      if(!Array.isArray(data)){
+        if(Array.isArray(data.recent)) recent = data.recent;
+        if(data.settings) settings = Object.assign(settings,data.settings);
+        if(data.rstat && typeof data.rstat==="object"){
+          localStorage.setItem(STORE.rstat,JSON.stringify(data.rstat));
+          RESTAURANTS.forEach(r=>{
+            const s = data.rstat[r.id];
+            if(s){ r.fav=!!s.fav; r.eatenCount=s.c||0; r.lastEaten=s.last||null; }
+          });
+        }
+      }
 
       save();
       applySettings();
       render();
       renderRecent();
+      renderDB();
     }catch(e){
       alert("匯入失敗：檔案格式不正確。");
     }
-
-    event.target.value="";
+    event.target.value = "";
   };
-
   reader.readAsText(file);
 }
 
@@ -884,51 +923,58 @@ function useLocation(){
     alert("你嘅瀏覽器不支援定位。");
     return;
   }
-
   navigator.geolocation.getCurrentPosition(
     pos=>{
-      const {latitude,longitude}=pos.coords;
-      $("area").value=`${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-      alert("已使用你目前位置，抽完會搜尋附近餐廳。");
+      const {latitude,longitude} = pos.coords;
+      alert(
+        `已取得位置：${latitude.toFixed(5)}, ${longitude.toFixed(5)}\n` +
+        `地區欄仍用來篩選內置餐廳；Google Maps 連結會用餐廳地址搜尋。`
+      );
     },
     ()=>alert("無法取得位置，請檢查瀏覽器定位權限。"),
     {enableHighAccuracy:true,timeout:8000}
   );
 }
 
-$("meal").value=defaultMeal();
+/* ========== 事件 ========== */
+$("meal").value = defaultMeal();
 
-$("pickBtn").onclick=animatePick;
-$("rerollBtn").onclick=animatePick;
-$("addBtn").onclick=addFood;
-$("resetBtn").onclick=resetAll;
-$("clearRecentBtn").onclick=clearRecent;
-$("exportBtn").onclick=exportFoods;
-$("importFile").onchange=importFoods;
-$("locationBtn").onclick=useLocation;
+$("pickBtn").onclick = animatePick;
+$("rerollBtn").onclick = animatePick;
+$("addBtn").onclick = addFood;
+$("resetBtn").onclick = resetAll;
+$("clearRecentBtn").onclick = clearRecent;
+$("exportBtn").onclick = exportFoods;
+$("importFile").onchange = importFoods;
+$("locationBtn").onclick = useLocation;
 
-$("themeBtn").onclick=()=>{
-  settings.theme=settings.theme==="dark"?"light":"dark";
+$("themeBtn").onclick = ()=>{
+  settings.theme = settings.theme==="dark" ? "light" : "dark";
   save();
   applySettings();
 };
 
 ["randomMode","avoidCount","favoriteWeight","afterPick"].forEach(id=>{
   $(id).addEventListener("change",()=>{
-    settings.randomMode=$("randomMode").value;
-    settings.avoidCount=Number($("avoidCount").value)||0;
-    settings.favoriteWeight=Number($("favoriteWeight").value)||1;
-    settings.afterPick=$("afterPick").value;
+    settings.randomMode = $("randomMode").value;
+    settings.avoidCount = Math.min(20,Math.max(0,Number($("avoidCount").value)||0));
+    settings.favoriteWeight = Math.min(10,Math.max(1,Number($("favoriteWeight").value)||1));
+    settings.afterPick = $("afterPick").value;
     save();
   });
 });
 
 $("search").addEventListener("input",render);
 $("sort").addEventListener("change",render);
+$("area").addEventListener("input",renderDB);
+$("source").addEventListener("change",renderDB);
+
+setInterval(renderDB,60000);
 
 applySettings();
 render();
 renderRecent();
+renderDB();
 </script>
 </body>
 </html>
